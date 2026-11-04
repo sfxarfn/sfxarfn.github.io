@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashflow Radar · Cara Kerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563eb;--blue-2:#3b82f6;--green:#2fc59a;--green-2:#34d399;
+  --grad:linear-gradient(120deg,#1d4ed8 0%,#3b82f6 48%,#34d399 100%);
+  --grad-soft:linear-gradient(120deg,rgba(37,99,235,.10),rgba(52,211,153,.12));
+  --bg:#f3f7fc;--surface:#fff;--surface-2:#f7f9fd;--text:#0e1a3a;--muted:#5b6785;--border:#e3e9f4;
+  --ok:#14a36f;--warn:#d38a0e;--danger:#e0464d;
+  --owner:#2563eb;--staff:#10a37f;--system:#7c5ce0;
+  --shadow:0 1px 2px rgba(14,26,58,.05),0 8px 24px rgba(14,26,58,.07);
+  --code:#eef3fb;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1228;--surface:#111c3a;--surface-2:#0e1833;--text:#e7ecf7;--muted:#9ba8c7;--border:#22305a;
+  --ok:#3fd69a;--warn:#f2b94b;--danger:#ff7a7f;--owner:#6b9bff;--staff:#3fd6aa;--system:#a98bff;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--code:#18254a;
+  --grad-soft:linear-gradient(120deg,rgba(59,130,246,.18),rgba(52,211,153,.14));
+}}
+:root[data-theme="dark"]{
+  --bg:#0a1228;--surface:#111c3a;--surface-2:#0e1833;--text:#e7ecf7;--muted:#9ba8c7;--border:#22305a;
+  --ok:#3fd69a;--warn:#f2b94b;--danger:#ff7a7f;--owner:#6b9bff;--staff:#3fd6aa;--system:#a98bff;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--code:#18254a;
+  --grad-soft:linear-gradient(120deg,rgba(59,130,246,.18),rgba(52,211,153,.14));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.top{background:rgba(10,18,40,.82)}}
+:root[data-theme="dark"] header.top{background:rgba(10,18,40,.82)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:14px;white-space:nowrap}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+.brand small{font-weight:500;letter-spacing:.12em;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:4px;margin-left:auto;max-width:max-content}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+nav.tabs button:hover{color:var(--text);background:var(--surface-2)}
+nav.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+@media (max-width:760px){.brand small{display:none}.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:4px;gap:6px 10px}nav.tabs{order:3;flex-basis:100%;max-width:none;margin:0 -4px}.theme{margin-left:auto}.hero{padding:30px 20px;border-radius:22px}}
+.stick{position:sticky;top:78px}@media (max-width:860px){.stick{position:static}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:var(--grad);color:#fff;padding:44px 32px;margin:22px 0 8px;box-shadow:0 20px 50px rgba(37,99,235,.25)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.hero::before{width:380px;height:380px;background:#34d399;right:-90px;top:-120px}
+.hero::after{width:320px;height:320px;background:#1e40af;left:-120px;bottom:-160px}
+.hero>*{position:relative}
+.hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:clamp(26px,4.4vw,42px);line-height:1.15;margin:10px 0 12px;font-weight:800;max-width:760px}
+.hero p{max-width:680px;font-size:16px;opacity:.95;margin:0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.white{background:#fff;color:var(--blue);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.btn.glass{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.grad{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+
+main{padding-bottom:80px}
+section.page{display:none;animation:fade .35s ease}
+section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{margin:30px 0 18px}
+.ph .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph h1{font-size:clamp(24px,3.4vw,32px);margin:4px 0 6px;font-weight:800;line-height:1.2}
+.ph p{color:var(--muted);margin:0;max-width:760px}
+h2{font-size:20px;margin:36px 0 12px;font-weight:800}
+h3{font-size:16px;margin:0 0 6px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.muted{color:var(--muted)}.small{font-size:13px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.danger{color:var(--danger)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.r-owner{color:var(--owner);background:color-mix(in srgb,var(--owner) 12%,transparent)}
+.r-staff{color:var(--staff);background:color-mix(in srgb,var(--staff) 13%,transparent)}
+.r-system{color:var(--system);background:color-mix(in srgb,var(--system) 13%,transparent)}
+.icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--grad-soft);margin-bottom:10px}
+.num{font-variant-numeric:tabular-nums}
+.big{font-size:26px;font-weight:800;line-height:1.1}
+
+/* intro */
+.trio .card{position:relative;overflow:hidden}
+.trio .card::after{content:"";position:absolute;inset:auto 0 0 0;height:4px}
+.trio .c1::after{background:var(--blue)}.trio .c2::after{background:var(--warn)}.trio .c3::after{background:var(--green)}
+.howto{counter-reset:s}
+.howto li{list-style:none;display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.howto li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.howto{padding:0;margin:0}
+.persona{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+.steps-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps-bar button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-weight:700;font-size:12px;cursor:pointer}
+.steps-bar button.done{background:var(--grad-soft);color:var(--blue);border-color:transparent}
+.steps-bar button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.scene-who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.scene h2{margin:6px 0 10px;font-size:22px}
+.scene .when{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.result{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--grad-soft);font-size:14px}
+.result b{color:var(--blue)}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+/* phone mockup */
+.phone{width:100%;max-width:340px;margin:0 auto;border-radius:34px;padding:10px;background:#0e1a3a;box-shadow:0 24px 60px rgba(14,26,58,.35)}
+.screen{border-radius:26px;overflow:hidden;background:#f3f7fc;color:#0e1a3a;min-height:520px;font-size:13px}
+.sbar{background:var(--grad);color:#fff;padding:18px 16px 14px}
+.sbar .t{font-size:11px;opacity:.85;font-weight:600;letter-spacing:.08em}
+.sbar .h{font-size:16px;font-weight:800;margin-top:2px}
+.sbody{padding:12px;display:flex;flex-direction:column;gap:10px}
+.m-card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(14,26,58,.08)}
+.m-card .l{font-size:11px;color:#5b6785}
+.m-card .v{font-size:17px;font-weight:800}
+.m-field{border:1px solid #dfe6f3;border-radius:10px;padding:8px 10px;background:#fff;display:flex;justify-content:space-between;gap:8px}
+.m-field span:first-child{color:#5b6785}
+.m-btn{background:linear-gradient(120deg,#1d4ed8,#3b82f6 50%,#34d399);color:#fff;border-radius:999px;padding:10px;text-align:center;font-weight:700}
+.m-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eef2f9}
+.m-row:last-child{border-bottom:0}
+.m-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+.m-tag.wait{background:#fff4dc;color:#a8690a}.m-tag.ok{background:#dcf7ec;color:#0f8a5c}.m-tag.bad{background:#ffe3e4;color:#c4313a}
+.m-bar{height:8px;border-radius:99px;background:#e6ecf6;overflow:hidden}.m-bar i{display:block;height:100%}
+.m-alert{border-radius:12px;padding:10px;background:#fff4dc;border-left:4px solid #e39a12;font-size:12px}
+.m-alert.bad{background:#ffe9ea;border-color:#e0464d}
+.m-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3e9f4;margin-top:auto;font-size:10px;text-align:center;color:#5b6785;font-weight:600}
+.m-nav div{padding:10px 0}.m-nav .on{color:#2563eb}
+.screen{display:flex;flex-direction:column}
+.notif{margin:14px 10px 0;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start}
+.notif .ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(120deg,#1d4ed8,#34d399);flex:none}
+.lock{background:linear-gradient(160deg,#1d4ed8,#0e1a3a 70%);min-height:520px;color:#fff;padding-top:30px;text-align:center}
+.lock .clock{font-size:54px;font-weight:300}
+
+/* flow */
+.flow svg{width:100%;height:auto;display:block;min-width:760px}
+.flow{overflow-x:auto}
+.node rect.bg{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+.node text{fill:var(--text);font-size:13px;font-family:Montserrat,system-ui,sans-serif;font-weight:700}
+.node .sub{fill:var(--muted);font-size:11px;font-weight:500}
+.node{cursor:pointer;transition:opacity .2s;filter:drop-shadow(0 4px 10px rgba(14,26,58,.08))}
+.node:hover rect.bg,.node.on rect.bg{stroke:var(--blue);stroke-width:2.4}
+.edge{stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+.edge.dash{stroke-dasharray:6 5;stroke:var(--staff)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--blue-2)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+
+/* inputs */
+input,select{font:inherit;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 12px;width:100%;transition:.15s}
+input:focus,select:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue-2) 18%,transparent);background:var(--surface)}
+input[type=range]{padding:0;accent-color:var(--blue)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.search{position:relative;flex:1;min-width:220px}
+
+/* use case */
+.uc{display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.uc:hover{transform:translateY(-2px)}
+.uc .head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.uc .area{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.uc details summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:700;list-style:none}
+.uc details summary::-webkit-details-marker{display:none}
+.uc details summary::after{content:" ↓"}
+.uc details[open] summary::after{content:" ↑"}
+.uc ol{margin:8px 0 0;padding-left:20px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:10px 0 0;font-size:13px}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.bar{height:10px;border-radius:999px;background:var(--border);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px}
+.tw{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.how{margin-top:12px;border-radius:14px;background:var(--surface-2);border:1px dashed var(--border);padding:12px 14px;font-size:13px}
+.how summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.how ul{margin:8px 0 0;padding-left:18px}
+.how li{margin:4px 0}
+.find{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--warn) 10%,var(--surface));border-left:4px solid var(--warn);margin:8px 0;font-size:14px}
+.find.crit{background:color-mix(in srgb,var(--danger) 9%,var(--surface));border-color:var(--danger)}
+.find.good{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-color:var(--ok)}
+.find ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+.err{color:var(--danger);font-size:11px;font-weight:600}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.state .s{border-radius:999px;padding:6px 14px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:600}
+.state .a{color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ladder{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ladder .card{padding:16px}
+.ladder .n{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.gloss{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gloss dt{font-weight:800;font-size:15px}
+.gloss dd{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gloss .card{padding:16px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
+.theme{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="logo">CR</span><span>CASHFLOW RADAR <small>CARA KERJA</small></span></div>
+  <nav class="tabs" id="tabs">
+    <button data-p="mulai" class="on">Mulai di sini</button>
+    <button data-p="cerita">Cerita</button>
+    <button data-p="alur">Peta alur</button>
+    <button data-p="kasus">Semua fitur</button>
+    <button data-p="hitung">Cara hitung</button>
+    <button data-p="ramalan">Ramalan kas</button>
+    <button data-p="aturan">Peringatan</button>
+    <button data-p="kamus">Kamus</button>
+  </nav>
+  <button class="theme" id="theme" title="Ganti terang/gelap" aria-label="Ganti terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= MULAI ================= -->
+<section class="page on" id="p-mulai">
+  <div class="hero">
+    <div class="eyebrow">Untuk kontraktor perumahan</div>
+    <h1>Tahu kapan uang akan kurang, berminggu-minggu sebelum terjadi.</h1>
+    <p>Cashflow Radar adalah aplikasi untuk kontraktor yang membangun banyak rumah sekaligus. Aplikasi ini mencatat progres bangunan, uang keluar dan uang masuk, lalu meramal saldo kas 12 minggu ke depan dan memberi saran sebelum kas menipis.</p>
+    <div class="cta">
+      <button class="btn white" data-go="cerita">▶ Lihat ceritanya (3 menit)</button>
+      <button class="btn glass" data-go="ramalan">Coba simulasi kas</button>
+    </div>
+  </div>
+
+  <h2>Masalah yang diselesaikan</h2>
+  <div class="grid g3">
+    <div class="card"><div class="icon">🏗️</div><h3>Banyak rumah, satu kas</h3><p class="small muted">Kontraktor membangun 5–20 rumah sekaligus. Uang semua proyek bercampur, jadi sulit tahu proyek mana yang boros atau belum ditagih.</p></div>
+    <div class="card"><div class="icon">⏳</div><h3>Klien bayar belakangan</h3><p class="small muted">Tukang dan toko harus dibayar tiap minggu, tapi developer baru membayar per termin. Kas bisa tiba-tiba kosong di tengah pembangunan.</p></div>
+    <div class="card"><div class="icon">📒</div><h3>Catatan tersebar</h3><p class="small muted">Opname di kertas, nota di WhatsApp, saldo di kepala. Tidak ada gambaran utuh untuk mengambil keputusan.</p></div>
+  </div>
+
+  <h2>Intinya: tiga angka per rumah</h2>
+  <p class="muted" style="margin-top:-6px">Aplikasi selalu membandingkan tiga persentase ini. Kalau tidak seimbang, ada yang perlu dilakukan.</p>
+  <div class="grid g3 trio">
+    <div class="card c1"><div class="small muted">Progres fisik</div><div class="big num" style="color:var(--blue)">42%</div><p class="small muted">Seberapa jauh rumahnya sudah dibangun, dari opname mingguan.</p></div>
+    <div class="card c2"><div class="small muted">Biaya terpakai</div><div class="big num" style="color:var(--warn)">60%</div><p class="small muted">Berapa persen anggaran yang sudah keluar. <b>Lebih tinggi dari progres = boros.</b></p></div>
+    <div class="card c3"><div class="small muted">Uang masuk</div><div class="big num" style="color:var(--green)">29%</div><p class="small muted">Berapa persen nilai kontrak yang sudah dibayar klien. <b>Jauh di bawah progres = segera tagih.</b></p></div>
+  </div>
+
+  <h2>Siapa yang memakai</h2>
+  <div class="grid g3">
+    <div class="card persona"><div class="avatar" style="background:var(--owner)">👷‍♂️</div><div><span class="pill r-owner">Pemilik</span><h3 style="margin-top:6px">Pak Budi, pemilik usaha</h3><p class="small muted" style="margin:0">Melihat semua angka, menyetujui catatan staf, mengatur proyek dan rekening.</p></div></div>
+    <div class="card persona"><div class="avatar" style="background:var(--staff)">🦺</div><div><span class="pill r-staff">Staf</span><h3 style="margin-top:6px">Andi, mandor lapangan</h3><p class="small muted" style="margin:0">Dari HP: isi opname dan catat belanja. Semua yang dia catat menunggu persetujuan pemilik.</p></div></div>
+    <div class="card persona"><div class="avatar" style="background:var(--system)">🤖</div><div><span class="pill r-system">Sistem</span><h3 style="margin-top:6px">Aplikasi sendiri</h3><p class="small muted" style="margin:0">Menghitung ramalan, memeriksa peringatan tiap pagi, dan mengirim notifikasi ke HP.</p></div></div>
+  </div>
+
+  <h2>Cara membaca halaman ini</h2>
+  <div class="card">
+    <ol class="howto">
+      <li><div><b>Cerita</b>: ikuti satu minggu kerja Pak Budi dan Andi, langkah demi langkah, lengkap dengan tampilan layarnya.</div></li>
+      <li><div><b>Peta alur</b> dan <b>Semua fitur</b>: daftar lengkap semua hal yang bisa dilakukan di aplikasi.</div></li>
+      <li><div><b>Cara hitung</b> dan <b>Ramalan kas</b>: kalkulator yang bisa diubah angkanya, untuk melihat dari mana angka di layar berasal.</div></li>
+      <li><div>Bingung dengan istilah seperti <i>opname</i> atau <i>borongan</i>? Buka <b>Kamus</b>.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CERITA ================= -->
+<section class="page" id="p-cerita">
+  <div class="ph"><div class="eyebrow">Storyboard</div><h1>Satu minggu bersama Pak Budi</h1><p>Pak Budi punya usaha kontraktor dan sedang membangun rumah di Perumahan Griya Asri. Ikuti apa yang ia dan mandornya lakukan di aplikasi. Pakai tombol atau tombol panah ← → di keyboard.</p></div>
+  <div class="steps-bar" id="stepsBar"></div>
+  <div class="story">
+    <div class="card scene" id="scene"></div>
+    <div id="phone"></div>
+  </div>
+</section>
+
+<!-- ================= ALUR ================= -->
+<section class="page" id="p-alur">
+  <div class="ph"><div class="eyebrow">Peta alur</div><h1>Bagaimana semuanya terhubung</h1><p>Klik kotak mana saja untuk melihat isinya. Garis hijau putus-putus berarti catatan dari staf yang harus disetujui pemilik dulu sebelum dihitung.</p></div>
+  <div class="chips" id="roleFlow">
+    <button class="chip on" data-r="all">Semua</button>
+    <button class="chip" data-r="owner">Pemilik</button>
+    <button class="chip" data-r="staff">Staf</button>
+    <button class="chip" data-r="system">Sistem</button>
+  </div>
+  <div class="card flow"><svg id="flowSvg" viewBox="0 0 1100 560" role="img" aria-label="Peta alur pengguna"></svg></div>
+  <div id="flowDetail" class="card" style="margin-top:14px"></div>
+</section>
+
+<!-- ================= KASUS ================= -->
+<section class="page" id="p-kasus">
+  <div class="ph"><div class="eyebrow">Semua fitur</div><h1>Semua yang bisa dilakukan</h1><p>Setiap aksi di aplikasi: siapa yang boleh, langkahnya, dan apa pengaruhnya ke angka yang tampil. Klik "Lihat langkah" untuk detail.</p></div>
+  <div class="chips" style="align-items:center">
+    <div class="search"><input id="ucSearch" placeholder="🔍  Cari fitur, mis. opname, toko, janji"></div>
+    <select id="ucArea" style="width:auto"><option value="">Semua bagian</option></select>
+  </div>
+  <div class="chips" id="ucRole">
+    <button class="chip on" data-r="all">Semua peran</button>
+    <button class="chip" data-r="owner">Pemilik</button>
+    <button class="chip" data-r="staff">Staf</button>
+    <button class="chip" data-r="system">Sistem</button>
+  </div>
+  <p class="small muted" id="ucCount"></p>
+  <div class="grid g2" id="ucList"></div>
+
+  <h2>Kapan sebuah catatan dihitung?</h2>
+  <p class="muted" style="margin-top:-6px">Catatan dari staf tidak langsung memengaruhi angka. Pemilik harus menyetujuinya dulu.</p>
+  <div class="grid g2" id="stateList"></div>
+
+  <h2>Siapa boleh apa</h2>
+  <div class="card scroll"><table id="permTable"></table></div>
+</section>
+
+<!-- ================= HITUNG ================= -->
+<section class="page" id="p-hitung">
+  <div class="ph"><div class="eyebrow">Cara hitung</div><h1>Dari mana angka di layar berasal</h1><p>Setiap kotak di bawah adalah kalkulator kecil. Ubah angka di kiri, hasilnya langsung berubah di kanan. Rumusnya sama persis dengan yang dipakai aplikasi.</p></div>
+
+  <h2>1. Progres fisik dari opname</h2>
+  <div class="grid g2">
+    <div class="card">
+      <p class="small muted" style="margin-top:0">Sebuah rumah dibagi jadi beberapa pekerjaan. Tiap pekerjaan punya <b>bobot</b>, dan total bobot selalu 100. Setiap minggu mandor mengisi berapa poin yang selesai. Coba isi kolom "Minggu ini".</p>
+      <div class="scroll"><table id="opTable"></table></div>
+      <label class="f" style="margin-top:14px">Sekarang minggu ke-<span id="opWeekLbl"></span> dari target <span id="opTargetLbl"></span> minggu
+        <input type="range" id="opWeek" min="1" max="20" value="8"></label>
+    </div>
+    <div class="card">
+      <div id="opResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Progres fisik</b> = jumlah poin yang sudah disetujui ÷ total bobot pekerjaan (tanpa garansi) × 100.</li>
+        <li><b>Rencana</b>: tiap pekerjaan punya jadwal (mis. atap di 50–70% durasi proyek). Bobotnya dianggap selesai merata sepanjang jadwal itu.</li>
+        <li>Poin tidak boleh melebihi sisa bobot pekerjaan itu.</li>
+        <li>Kalau progres di bawah rencana, mandor wajib memilih penyebabnya: cuaca, material telat, kurang tukang, dana belum ada, menunggu developer, atau lainnya.</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>2. Kapan rumahnya selesai?</h2>
+  <div class="grid g2">
+    <div class="card">
+      <label class="f">Poin opname tiap minggu, dipisah koma (0 = minggu tanpa kemajuan)
+        <input id="prSeries" value="2,4,5,0,6,7,3,5"></label>
+      <div class="fields" style="margin-top:12px">
+        <label class="f">Dianggap selesai di (%)<input type="number" id="prTarget" value="95"></label>
+        <label class="f">Hitung "laju terbaru" dari … minggu terakhir<input type="number" id="prRecent" value="4"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div id="prResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Laju keseluruhan</b> = total progres ÷ jumlah minggu sejak mulai.</li>
+        <li><b>Laju terbaru</b> = progres 4 minggu terakhir ÷ 4.</li>
+        <li><b>Cepat</b> memakai laju yang lebih tinggi, <b>lambat</b> yang lebih rendah, <b>paling mungkin</b> rata-rata keduanya.</li>
+        <li>Kalau baru kurang dari 3 minggu ada kemajuan, aplikasi memakai tanggal target dan menandainya "perkiraan kasar".</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>3. Borongan: membayar tukang</h2>
+  <div class="grid g2">
+    <div class="card fields">
+      <label class="f">Luas bangunan (m²)<input type="number" id="bgArea" value="124"></label>
+      <label class="f">Harga borongan per m²<input type="number" id="bgRate" value="850000"></label>
+      <label class="f">Tambahan/kurang (addendum)<input type="number" id="bgAdd" value="0"></label>
+      <label class="f">Total poin opname disetujui<input type="number" id="bgDone" value="42"></label>
+      <label class="f">Bobot garansi<input type="number" id="bgRet" value="5"></label>
+      <label class="f">Poin garansi disetujui<input type="number" id="bgRetDone" value="0"></label>
+    </div>
+    <div class="card">
+      <div id="bgResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Total borongan</b> = luas × harga per m² + addendum.</li>
+        <li>Tiap minggu tukang dibayar sesuai poin opname minggu itu. Contoh: 5 poin = 5% dari total borongan.</li>
+        <li><b>Garansi</b> adalah bagian yang ditahan sampai rumah selesai dan dicek. Ini utang ke tukang yang belum punya jadwal bayar.</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>4. Anggaran dan tiga angka per rumah</h2>
+  <div class="grid g2">
+    <div class="card fields">
+      <label class="f">Nilai kontrak<input type="number" id="bdContract" value="450000000"></label>
+      <label class="f">Addendum kontrak<input type="number" id="bdAdd" value="15000000"></label>
+      <label class="f">Target untung / margin (%)<input type="number" id="bdMargin" value="15"></label>
+      <label class="f">Total borongan<input type="number" id="bdBor" value="105400000"></label>
+      <label class="f">Total biaya sudah keluar<input type="number" id="bdSpent" value="236000000"></label>
+      <label class="f">Dari itu, belanja material<input type="number" id="bdMat" value="150000000"></label>
+      <label class="f">Uang masuk dari klien<input type="number" id="bdRecv" value="135000000"></label>
+      <label class="f">Progres fisik (%)<input type="number" id="bdPhys" value="42"></label>
+    </div>
+    <div class="card">
+      <div id="bdResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Anggaran biaya</b> = (kontrak + addendum) − target untung.</li>
+        <li><b>Plafon material</b> = anggaran − total borongan. Ini batas belanja material.</li>
+        <li><b>Biaya terpakai</b> = biaya keluar ÷ anggaran. Biaya mencakup material, borongan, upah harian, kas kecil, biaya lain, belanja kredit, dan material dari gudang.</li>
+        <li><b>Uang masuk</b> = uang diterima ÷ (kontrak + addendum).</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>5. Saldo rekening</h2>
+  <div class="grid g2">
+    <div class="card fields">
+      <label class="f">Saldo awal<input type="number" id="acOpen" value="80000000"></label>
+      <label class="f">Uang masuk (sudah dikonfirmasi)<input type="number" id="acIn" value="135000000"></label>
+      <label class="f">Uang keluar (sudah dikonfirmasi)<input type="number" id="acOut" value="168000000"></label>
+      <label class="f">Catatan staf yang belum dikonfirmasi<input type="number" id="acPend" value="4500000"></label>
+      <label class="f">Saldo sebenarnya di bank<input type="number" id="acReal" value="46200000"></label>
+    </div>
+    <div class="card">
+      <div id="acResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Saldo catatan</b> = saldo awal + uang masuk − uang keluar. Hanya catatan yang sudah dikonfirmasi pemilik yang dihitung.</li>
+        <li>Sesekali pemilik mengecek saldo bank lalu memasukkannya. Kalau selisihnya lebih dari Rp500.000, muncul peringatan.</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>6. Utang ke toko bangunan</h2>
+  <div class="grid g2">
+    <div class="card fields">
+      <label class="f">Cara bayar ke toko<select id="spMode"><option value="per_receipt">Per nota, saat jatuh tempo</option><option value="instalment">Cicilan tiap minggu</option></select></label>
+      <label class="f">Total belanja kredit<input type="number" id="spBuy" value="38000000"></label>
+      <label class="f">Sudah dibayar<input type="number" id="spPaid" value="12000000"></label>
+      <label class="f">Cicilan per minggu<input type="number" id="spInst" value="5000000"></label>
+    </div>
+    <div class="card">
+      <div id="spResult"></div>
+      <details class="how"><summary>Bagaimana dihitung?</summary><ul>
+        <li><b>Utang</b> = belanja kredit − yang sudah dibayar.</li>
+        <li>Toko <b>per nota</b>: pembayaran melunasi nota paling lama dulu; sisa tiap nota dibayar di tanggal jatuh temponya.</li>
+        <li>Toko <b>cicilan</b>: dibayar jumlah tetap tiap minggu sampai lunas.</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <h2>7. Gudang</h2>
+  <div class="card"><p style="margin:0">Material yang dibeli tanpa proyek masuk ke <b>gudang</b>. Saat dibawa ke sebuah kavling, catat pemindahannya. Biaya kavling itu bertambah dan nilai gudang berkurang, jadi biaya per rumah tetap benar.</p></div>
+</section>
+
+<!-- ================= RAMALAN ================= -->
+<section class="page" id="p-ramalan">
+  <div class="ph"><div class="eyebrow">Fitur utama</div><h1>Ramalan kas 12 minggu</h1><p>Ini yang dilihat pemilik di halaman Beranda. Tiap minggu: <b>saldo akhir = saldo awal + uang masuk − uang keluar</b>. Ubah angka di kiri dan lihat kapan kas mulai menipis.</p></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Kondisi sekarang</h3>
+      <div class="fields">
+        <label class="f">Saldo semua rekening<input type="number" id="fcBal" value="46000000"></label>
+        <label class="f">Rata-rata pengeluaran rutin per minggu<input type="number" id="fcRoutine" value="14000000"></label>
+        <label class="f">Batas aman = berapa minggu pengeluaran<input type="number" id="fcSafeWeeks" value="2"></label>
+      </div>
+      <h3 style="margin-top:18px">Uang yang akan keluar</h3>
+      <div class="fields">
+        <label class="f">Sisa borongan tukang<input type="number" id="fcBor" value="61000000"></label>
+        <label class="f">Total borongan<input type="number" id="fcBorTot" value="105400000"></label>
+        <label class="f">Kecepatan kerja (poin opname/minggu)<input type="number" id="fcPace" value="5"></label>
+        <label class="f">Cicilan toko per minggu<input type="number" id="fcSup" value="5000000"></label>
+        <label class="f">Sisa utang toko<input type="number" id="fcSupLeft" value="26000000"></label>
+        <label class="f">Sisa material yang masih harus dibeli<input type="number" id="fcRem" value="48000000"></label>
+        <label class="f">Dibeli merata sampai minggu ke-<input type="number" id="fcRemEnd" value="10"></label>
+      </div>
+      <h3 style="margin-top:18px">Janji bayar dari klien</h3>
+      <p class="small muted" style="margin:0 0 6px">Hanya janji yang dihitung sebagai uang masuk pasti. Minggu −1 = tanggal janjinya sudah lewat tapi belum dibayar.</p>
+      <div id="fcPromises"></div>
+      <button class="btn ghost" id="fcAddP" style="margin-top:8px;padding:7px 14px;font-size:13px">+ Tambah janji</button>
+      <h3 style="margin-top:18px">Kebiasaan bayar klien</h3>
+      <p class="small muted" style="margin:0 0 6px">Untuk garis "perkiraan". Dipakai kalau klien sudah membayar minimal 3 kali.</p>
+      <div class="fields">
+        <label class="f">Sudah bayar berapa kali<input type="number" id="fcHistN" value="4"></label>
+        <label class="f">Biasanya tiap … hari<input type="number" id="fcGap" value="21"></label>
+        <label class="f">Biasanya sebesar<input type="number" id="fcAvg" value="45000000"></label>
+        <label class="f">Sisa tagihan ke klien<input type="number" id="fcOut" value="330000000"></label>
+        <label class="f">Hari sejak bayar terakhir<input type="number" id="fcSince" value="10"></label>
+      </div>
+    </div>
+    <div class="card stick">
+      <h3>Hasil ramalan</h3>
+      <svg id="fcChart" viewBox="0 0 560 270" style="width:100%;height:auto"></svg>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Aman: hanya janji pasti</span><span><i style="background:var(--green)"></i>Perkiraan: plus kebiasaan klien</span><span><i style="background:var(--danger)"></i>Batas aman</span></div>
+      <div id="fcStats" class="grid g4" style="margin-top:16px"></div>
+      <div id="fcFind" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><h3>Rincian per minggu</h3><table id="fcTable"></table></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Dari mana tiap angka berasal</h3>
+    <div class="grid g2" style="margin-top:8px">
+      <div><b class="ok">Uang masuk</b><ul class="small">
+        <li><b>Tampilan aman</b>: hanya janji bayar klien yang belum lewat tanggalnya.</li>
+        <li><b>Tampilan perkiraan</b>: ditambah tebakan dari kebiasaan klien (jarak rata-rata antar pembayaran dan jumlah rata-rata), dibatasi sisa tagihan.</li>
+        <li>Janji yang lewat tanggal tidak dihitung sama sekali.</li></ul></div>
+      <div><b class="danger">Uang keluar</b><ul class="small">
+        <li><b>Tukang</b>: kecepatan kerja × total borongan, tiap minggu mulai minggu depan.</li>
+        <li><b>Toko</b>: tiap nota di tanggal jatuh tempo, atau cicilan mingguan.</li>
+        <li><b>Sisa material</b>: dibagi rata sampai perkiraan rumah selesai.</li>
+        <li>Tagihan yang belum punya tanggal tidak masuk ramalan, tapi ditampilkan terpisah.</li></ul></div>
+    </div>
+    <p class="small" style="margin-bottom:0"><b>Batas aman</b> = rata-rata pengeluaran rutin per minggu selama 8 minggu terakhir × 2. Artinya kas minimal cukup untuk 2 minggu kerja. Peringatan selalu memakai tampilan aman supaya tidak terlalu optimis.</p>
+  </div>
+</section>
+
+<!-- ================= ATURAN ================= -->
+<section class="page" id="p-aturan">
+  <div class="ph"><div class="eyebrow">Peringatan</div><h1>Kapan aplikasi memberi tahu</h1><p>Aplikasi memeriksa 8 kondisi. Setiap pagi jam 07:00, kondisi yang mendesak dikirim ke HP pemilik, cukup sekali selama masalahnya masih ada.</p></div>
+  <div class="grid g2" id="ruleList"></div>
+
+  <h2>Kalau kas akan kurang, apa sarannya?</h2>
+  <p class="muted" style="margin-top:-6px">Saran selalu muncul dengan urutan ini, dari yang paling sehat sampai jalan terakhir.</p>
+  <div class="ladder">
+    <div class="card"><div class="n">1</div><h3>Tagih klien</h3><p class="small muted" style="margin:0">Rumah yang progresnya jauh di atas uang masuk.</p></div>
+    <div class="card"><div class="n">2</div><h3>Tunda belanja</h3><p class="small muted" style="margin:0">Material yang belum dibutuhkan untuk pekerjaan berikutnya.</p></div>
+    <div class="card"><div class="n">3</div><h3>Minta kredit toko</h3><p class="small muted" style="margin:0">Minta tempo atau cicilan untuk utang yang jatuh minggu itu.</p></div>
+    <div class="card"><div class="n">4</div><h3>Uang pribadi pemilik</h3><p class="small muted" style="margin:0">Jalan terakhir, sebesar kekurangannya. Dicatat sebagai pinjaman.</p></div>
+  </div>
+
+  <h2>Yang berjalan otomatis</h2>
+  <div class="grid g2">
+    <div class="card"><div class="icon">🌅</div><h3>Tiap pagi, 07:00</h3><p class="small muted" style="margin:0">Memeriksa semua kondisi. Kalau ada masalah mendesak yang baru, pemilik dapat notifikasi. Masalah yang sudah beres ditutup otomatis.</p></div>
+    <div class="card"><div class="icon">📅</div><h3>Akhir minggu, 16:00</h3><p class="small muted" style="margin:0">Mengirim ringkasan kas minggu depan dan menyimpan ramalannya. Minggu berikutnya aplikasi membandingkan ramalan dengan kenyataan, supaya pemilik tahu seberapa tepat ramalannya.</p></div>
+  </div>
+</section>
+
+<!-- ================= KAMUS ================= -->
+<section class="page" id="p-kamus">
+  <div class="ph"><div class="eyebrow">Kamus</div><h1>Istilah yang dipakai</h1><p>Istilah dunia kontraktor dan istilah di aplikasi, dalam bahasa sehari-hari.</p></div>
+  <dl class="gloss" id="gloss"></dl>
+</section>
+</main>
+<footer class="wrap">Cashflow Radar · panduan cara kerja · angka di halaman ini hanya contoh</footer>
+
+<script>
+const rp = n => (n < 0 ? "−" : "") + "Rp" + Math.abs(Math.round(n)).toLocaleString("id-ID");
+const jt = n => (n < 0 ? "−" : "") + "Rp" + (Math.abs(n) / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " jt";
+const pct = n => (Math.round(n * 10) / 10).toLocaleString("id-ID") + "%";
+const $ = id => document.getElementById(id);
+const num = id => Number($(id).value) || 0;
+const ROLE = { owner: ["Pemilik", "r-owner"], staff: ["Staf", "r-staff"], system: ["Sistem", "r-system"] };
+const pills = rs => rs.map(r => `<span class="pill ${ROLE[r][1]}">${ROLE[r][0]}</span>`).join(" ");
+
+/* ---------- theme ---------- */
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  drawFlow(); calcFc();
+};
+
+/* ---------- tabs ---------- */
+function go(p) {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.p === p));
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("on", s.id === "p-" + p));
+  document.querySelector(`#tabs button[data-p="${p}"]`)?.scrollIntoView({ inline: "center", block: "nearest" });
+  scrollTo(0, 0);
+  try { history.replaceState(null, "", "#" + p); } catch (e) {}
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.p));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+
+/* ---------- story ---------- */
+const nav = on => `<div class="m-nav">${["Beranda","Proyek","Uang","Tim"].map(x => `<div class="${x === on ? "on" : ""}">${x}</div>`).join("")}</div>`;
+const scr = (t, h, body, on) => `<div class="phone"><div class="screen"><div class="sbar"><div class="t">${t}</div><div class="h">${h}</div></div><div class="sbody">${body}</div>${on === false ? "" : nav(on)}</div></div>`;
+const SCENES = [
+ {who:"owner",when:"Senin pagi",title:"Pak Budi mendaftar",text:"Pak Budi membuka aplikasi dan masuk dengan akun Google-nya. Lalu ia membuat perusahaan: nama, zona waktu, dan hari awal minggu kerja (Sabtu, hari tukang gajian).",
+  result:"Perusahaan <b>CV Budi Bangun</b> dibuat. Pak Budi otomatis menjadi <b>pemilik</b>.",
+  phone:scr("LANGKAH AWAL","Buat perusahaan",`<div class="m-field"><span>Nama</span><b>CV Budi Bangun</b></div><div class="m-field"><span>Zona waktu</span><b>WIB</b></div><div class="m-field"><span>Awal minggu</span><b>Sabtu</b></div><div class="m-btn">Buat perusahaan</div><p style="font-size:11px;color:#5b6785;margin:0">Awal minggu tidak bisa diubah setelah opname pertama.</p>`,false)},
+ {who:"owner",when:"Senin pagi",title:"Panduan menunjukkan langkah pertama",text:"Beranda belum menampilkan angka karena belum ada data. Yang muncul adalah panduan 4 langkah. Langkah pertama: masukkan rekening dan saldonya hari ini.",
+  result:"Pak Budi memasukkan <b>BCA Usaha Rp80 jt</b> dan <b>Kas tunai Rp5 jt</b>. Semua ramalan dimulai dari saldo ini.",
+  phone:scr("CV BUDI BANGUN","Selamat datang 👋",`<div class="m-card"><b>Langkah awal</b>
+   <div class="m-row"><span>① Tambah rekening</span><span class="m-tag ok">mulai</span></div>
+   <div class="m-row" style="opacity:.5"><span>② Buat proyek pertama</span></div>
+   <div class="m-row" style="opacity:.5"><span>③ Isi opname minggu ini</span></div>
+   <div class="m-row" style="opacity:.5"><span>④ Undang staf (opsional)</span></div></div>
+   <div class="m-card"><div class="l">Rekening baru</div><div class="m-field" style="margin-top:6px"><span>BCA Usaha</span><b>Rp80.000.000</b></div><div class="m-field" style="margin-top:6px"><span>Kas tunai</span><b>Rp5.000.000</b></div></div>`,"Uang")},
+ {who:"owner",when:"Senin siang",title:"Membuat proyek Kavling A6",text:"Pak Budi menambah rumah yang sedang dibangun: nilai kontrak dari developer, tanggal mulai, target 16 minggu, dan target untung 15%. Ia juga mengisi borongan tukang: 124 m² × Rp850 rb. Template rumah otomatis membuat 36 pekerjaan dengan bobotnya.",
+  result:"Aplikasi langsung tahu: anggaran biaya <b>Rp382,5 jt</b> (Rp450 jt − untung 15%), borongan <b>Rp105,4 jt</b>, plafon material <b>Rp277,1 jt</b>, dan rencana progres tiap minggu.",
+  phone:scr("PROYEK","Proyek baru",`<div class="m-field"><span>Nama</span><b>Kavling A6</b></div><div class="m-field"><span>Klien</span><b>PT Griya Asri</b></div><div class="m-field"><span>Nilai kontrak</span><b>Rp450 jt</b></div><div class="m-field"><span>Target</span><b>16 minggu</b></div><div class="m-field"><span>Margin</span><b>15%</b></div><div class="m-field"><span>Borongan</span><b>124 m² × 850 rb</b></div><div class="m-field"><span>Template 36 pekerjaan</span><b>✓</b></div><div class="m-btn">Buat proyek</div>`,"Proyek")},
+ {who:"owner",when:"Senin sore",title:"Mengundang mandor",text:"Andi, mandor lapangan, mendaftar di aplikasi dengan emailnya. Pak Budi lalu menambahkan email Andi di halaman Tim sebagai staf.",
+  result:"Andi bisa mengisi opname dan mencatat belanja dari HP-nya, tapi <b>tidak bisa melihat nilai kontrak</b> dan semua catatannya <b>menunggu persetujuan</b>.",
+  phone:scr("TIM","Anggota tim",`<div class="m-card"><div class="m-row"><span>Pak Budi</span><span class="m-tag ok">Pemilik</span></div><div class="m-row"><span>Andi</span><span class="m-tag wait">Staf</span></div></div><div class="m-field"><span>Email</span><b>andi@…</b></div><div class="m-btn">Tambah anggota</div>`,"Tim")},
+ {who:"staff",when:"Sabtu, di lokasi",title:"Andi mengisi opname",text:"Di akhir minggu Andi berkeliling kavling, lalu mengisi berapa poin tiap pekerjaan yang maju. Struktur +3, dinding +4. Progres masih di bawah rencana, jadi aplikasi meminta penyebabnya. Andi memilih \"material telat\".",
+  result:"Opname terkirim dengan status <b>menunggu persetujuan</b>. Angka progres belum berubah.",
+  phone:scr("OPNAME · KAVLING A6","Minggu 8",`<div class="m-card"><div class="m-row"><span>Struktur <small style="color:#5b6785">(sisa 7)</small></span><b>+3</b></div><div class="m-row"><span>Dinding <small style="color:#5b6785">(sisa 14)</small></span><b>+4</b></div><div class="m-row"><span>Atap</span><span style="color:#5b6785">–</span></div></div><div class="m-alert">Di bawah rencana. Pilih penyebab: <b>Material telat</b> ✓</div><div class="m-btn">Kirim opname</div>`,"Proyek")},
+ {who:"staff",when:"Sabtu, di toko",title:"Andi mencatat belanja",text:"Andi membeli semen di Toko Sumber Rejeki secara kredit (bayar 30 hari lagi), lalu mencatatnya untuk Kavling A6.",
+  result:"Belanja kredit <b>Rp4,5 jt</b> tercatat, <b>menunggu konfirmasi</b> pemilik.",
+  phone:scr("UANG","Catat belanja",`<div class="m-field"><span>Jenis</span><b>Belanja kredit</b></div><div class="m-field"><span>Toko</span><b>Sumber Rejeki</b></div><div class="m-field"><span>Proyek</span><b>Kavling A6</b></div><div class="m-field"><span>Jumlah</span><b>Rp4.500.000</b></div><div class="m-field"><span>Jatuh tempo</span><b>30 hari</b></div><div class="m-btn">Simpan</div>`,"Uang")},
+ {who:"owner",when:"Sabtu sore",title:"Pak Budi menyetujui",text:"Pak Budi melihat ada catatan menunggu. Ia mengecek, lalu menyetujui opname dan mengonfirmasi belanja Andi.",
+  result:"Progres naik ke <b>42%</b>. Bayar tukang minggu ini = 7 poin × Rp105,4 jt = <b>Rp7,4 jt</b>. Utang ke toko bertambah Rp4,5 jt.",
+  phone:scr("PERSETUJUAN","Menunggu (2)",`<div class="m-card"><div class="m-row"><span>Opname A6 · 7 poin</span><span class="m-tag wait">menunggu</span></div><div style="display:flex;gap:6px;margin-top:6px"><div class="m-btn" style="flex:1;padding:7px">Setujui</div><div style="flex:1;padding:7px;text-align:center;border:1px solid #dfe6f3;border-radius:999px">Tolak</div></div></div><div class="m-card"><div class="m-row"><span>Semen · Rp4,5 jt</span><span class="m-tag ok">dikonfirmasi</span></div></div><div class="m-card"><div class="l">Progres Kavling A6</div><div class="v">35% → 42%</div><div class="m-bar" style="margin-top:6px"><i style="width:42%;background:#2563eb"></i></div></div>`,"Proyek")},
+ {who:"owner",when:"Minggu",title:"Developer berjanji membayar",text:"Developer menelepon: termin berikutnya Rp60 jt akan ditransfer tanggal 20. Pak Budi mencatatnya sebagai janji bayar.",
+  result:"Janji ini menjadi <b>uang masuk pasti</b> di ramalan pada minggu tanggal 20.",
+  phone:scr("JANJI KLIEN","Catat janji bayar",`<div class="m-field"><span>Proyek</span><b>Kavling A6</b></div><div class="m-field"><span>Jumlah</span><b>Rp60.000.000</b></div><div class="m-field"><span>Tanggal janji</span><b>20 Nov</b></div><div class="m-btn">Simpan janji</div>`,"Uang")},
+ {who:"system",when:"Kapan saja",title:"Beranda menunjukkan masa depan",text:"Sekarang data sudah cukup. Beranda menampilkan saldo, ramalan 12 minggu, dan tiga angka tiap rumah. Aplikasi melihat bahwa di minggu ke-11 kas akan di bawah batas aman.",
+  result:"Muncul peringatan beserta saran berurutan: <b>tagih klien → tunda belanja → minta kredit toko → uang pemilik</b>.",
+  phone:scr("BERANDA","Posisi kas",`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="m-card"><div class="l">Saldo</div><div class="v">Rp46 jt</div></div><div class="m-card"><div class="l">Titik terendah</div><div class="v" style="color:#d38a0e">Rp19 jt</div></div></div>
+   <div class="m-card"><svg viewBox="0 0 200 60" style="width:100%"><line x1="0" x2="200" y1="44" y2="44" stroke="#e0464d" stroke-dasharray="4 3"/><polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="0,30 18,14 36,22 54,28 72,32 90,20 108,26 126,32 144,38 162,46 180,50 200,52"/></svg></div>
+   <div class="m-alert bad">Minggu 11: kas Rp24 jt, di bawah batas aman Rp28 jt.<br>1. Tagih PT Griya Asri<br>2. Tunda belanja Rp8 jt</div>
+   <div class="m-card"><div class="l">Kavling A6</div><div class="m-bar" style="margin:5px 0"><i style="width:42%;background:#2563eb"></i></div><div class="m-bar" style="margin:5px 0"><i style="width:60%;background:#d38a0e"></i></div><div class="m-bar"><i style="width:29%;background:#2fc59a"></i></div></div>`,"Beranda")},
+ {who:"system",when:"Pagi berikutnya, 07:00",title:"HP Pak Budi berbunyi",text:"Setiap pagi aplikasi memeriksa semua kondisi. Karena ada masalah baru yang mendesak, Pak Budi mendapat notifikasi, tanpa perlu membuka aplikasi.",
+  result:"Notifikasi dikirim <b>sekali</b>. Besok tidak dikirim lagi kecuali muncul masalah baru.",
+  phone:`<div class="phone"><div class="screen lock"><div class="clock">07:00</div><div style="opacity:.8">Selasa</div><div class="notif" style="text-align:left;color:#0e1a3a"><div class="ic"></div><div><b style="font-size:12px">Cashflow Radar · Peringatan kas</b><div style="font-size:12px">Kas diperkirakan turun di bawah batas aman. Buka untuk detail.</div></div></div></div></div>`},
+ {who:"owner",when:"Tanggal 20",title:"Uang masuk, masalah selesai",text:"Developer menepati janji. Pak Budi menandai janji itu sebagai diterima dan memilih rekening tujuannya.",
+  result:"Saldo naik Rp60 jt, uang masuk A6 naik dari 29% ke <b>42%</b>, dan peringatan kas hilang. Siklus mingguan berulang: opname → setujui → catat uang → lihat ramalan.",
+  phone:scr("JANJI KLIEN","Janji bayar",`<div class="m-card"><div class="m-row"><span>PT Griya Asri · Rp60 jt</span><span class="m-tag ok">diterima</span></div></div><div class="m-card"><div class="l">Saldo</div><div class="v">Rp46 jt → Rp106 jt</div></div><div class="m-alert" style="background:#dcf7ec;border-color:#14a36f">Tidak ada peringatan. Kas aman 12 minggu ke depan.</div>`,"Uang")},
+];
+let sIdx = 0;
+function renderScene() {
+  const s = SCENES[sIdx];
+  $("stepsBar").innerHTML = SCENES.map((_, i) => `<button class="${i === sIdx ? "on" : i < sIdx ? "done" : ""}" data-i="${i}" aria-label="Adegan ${i + 1}">${i + 1}</button>`).join("");
+  $("stepsBar").querySelectorAll("button").forEach(b => b.onclick = () => { sIdx = +b.dataset.i; renderScene(); });
+  $("scene").innerHTML = `<div class="scene-who"><span class="pill ${ROLE[s.who][1]}">${ROLE[s.who][0]}</span><span class="when">${s.when} · adegan ${sIdx + 1} dari ${SCENES.length}</span></div>
+    <h2>${s.title}</h2><p>${s.text}</p><div class="result">${s.result}</div>
+    <div class="nav-btns"><button class="btn ghost" id="sPrev" ${sIdx === 0 ? "disabled" : ""}>← Sebelumnya</button>
+    ${sIdx === SCENES.length - 1 ? `<button class="btn grad" data-go2="alur">Lihat peta lengkap →</button>` : `<button class="btn grad" id="sNext">Selanjutnya →</button>`}</div>`;
+  $("phone").innerHTML = s.phone;
+  $("sPrev").onclick = () => { if (sIdx > 0) { sIdx--; renderScene(); } };
+  if ($("sNext")) $("sNext").onclick = () => { sIdx++; renderScene(); };
+  document.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => go(b.dataset.go2));
+}
+document.addEventListener("keydown", e => {
+  if (!$("p-cerita").classList.contains("on") || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight" && sIdx < SCENES.length - 1) { sIdx++; renderScene(); }
+  if (e.key === "ArrowLeft" && sIdx > 0) { sIdx--; renderScene(); }
+});
+renderScene();
+
+/* ---------- use cases ---------- */
+const UC = [
+ {id:"A1",area:"Akun",title:"Daftar akun",roles:["owner","staff"],screen:"Halaman Daftar",steps:["Pilih masuk dengan Google atau email","Verifikasi email","Diarahkan untuk membuat perusahaan"],rules:"Email harus terverifikasi.",impact:"—"},
+ {id:"A2",area:"Akun",title:"Masuk",roles:["owner","staff"],screen:"Halaman Masuk",steps:["Masuk dengan Google atau email","Punya 1 perusahaan → langsung ke Beranda","Lebih dari 1 → pilih perusahaan dulu","Belum punya → buat perusahaan"],rules:"—",impact:"—"},
+ {id:"A3",area:"Akun",title:"Mengenali pengguna lama dari email",roles:["system"],screen:"Otomatis",steps:["Saat pertama masuk, aplikasi mencari pengguna dengan email yang sama","Kalau ketemu dan belum terhubung, akun disambungkan","Kalau tidak, dibuat pengguna baru"],rules:"Akun yang sudah terhubung ke orang lain tidak pernah diambil alih.",impact:"—"},
+ {id:"A4",area:"Akun",title:"Ganti perusahaan",roles:["owner","staff"],screen:"Atas layar",steps:["Klik Ganti perusahaan","Pilih perusahaan"],rules:"Hanya perusahaan tempat ia menjadi anggota.",impact:"Semua angka berganti ke perusahaan itu. Data antar perusahaan tidak pernah tercampur."},
+ {id:"A5",area:"Akun",title:"Ganti bahasa Indonesia / Inggris",roles:["owner","staff"],screen:"Atas layar",steps:["Klik ID atau EN"],rules:"—",impact:"Format tanggal dan angka ikut berubah."},
+ {id:"S1",area:"Mulai",title:"Buat perusahaan",roles:["owner"],screen:"Langkah awal",steps:["Isi nama perusahaan","Pilih zona waktu (WIB/WITA/WIT)","Pilih hari awal minggu kerja"],rules:"Hari awal minggu tidak bisa diubah setelah opname pertama.",impact:"Menentukan cara aplikasi membagi minggu."},
+ {id:"S2",area:"Mulai",title:"Ikuti panduan langkah awal",roles:["owner"],screen:"Beranda",steps:["Rekening → Proyek → Opname → Undang staf","Pita kecil di tiap halaman menunjuk langkah berikutnya"],rules:"Beranda hanya menampilkan panduan sampai ada rekening dan proyek.",impact:"—"},
+ {id:"R1",area:"Rekening",title:"Tambah rekening",roles:["owner"],screen:"Uang › Rekening",steps:["Isi nama (mis. BCA Usaha)","Pilih jenis: bank, kas, atau kas kecil","Isi saldo hari ini"],rules:"Saldo dan tanggal wajib.",impact:"Saldo semua rekening = titik awal ramalan."},
+ {id:"R2",area:"Rekening",title:"Cocokkan saldo",roles:["owner"],screen:"Uang › Rekening",steps:["Cek saldo di bank","Masukkan saldo sebenarnya"],rules:"—",impact:"Selisih lebih dari Rp500.000 memunculkan peringatan."},
+ {id:"R3",area:"Rekening",title:"Pindah uang antar rekening",roles:["owner"],screen:"Uang › Catat uang",steps:["Pilih rekening asal dan tujuan","Isi jumlah"],rules:"Rekening harus berbeda.",impact:"Total kas tetap, saldo per rekening berubah."},
+ {id:"P1",area:"Proyek",title:"Buat proyek baru",roles:["owner"],screen:"Proyek › Proyek baru",steps:["Isi nama kavling, klien, perumahan","Isi nilai kontrak, tanggal mulai, target minggu, target untung","Opsional: luas dan harga borongan","Pakai template rumah 36 pekerjaan"],rules:"Total bobot pekerjaan harus 100.",impact:"Rumah muncul di Beranda dengan anggaran, plafon material, dan rencana progres."},
+ {id:"P2",area:"Proyek",title:"Tambah addendum",roles:["owner"],screen:"Proyek › detail",steps:["Pilih: kontrak klien atau borongan tukang","Isi jumlah (boleh minus)"],rules:"—",impact:"Kontrak/anggaran atau total borongan berubah."},
+ {id:"P3",area:"Proyek",title:"Ubah target untung",roles:["owner"],screen:"Proyek › detail",steps:["Isi persentase margin"],rules:"—",impact:"Anggaran dan plafon material ikut berubah."},
+ {id:"P4",area:"Proyek",title:"Atur target belanja untuk staf",roles:["owner"],screen:"Proyek › detail",steps:["Isi angka target belanja"],rules:"—",impact:"Staf melihat target ini sebagai pengganti nilai kontrak."},
+ {id:"P5",area:"Proyek",title:"Catat sisa material yang akan dibeli",roles:["owner"],screen:"Proyek › detail",steps:["Pilih kategori","Isi jumlah","Tanggal beli boleh kosong"],rules:"—",impact:"Tanpa tanggal, dibagi rata sampai rumah selesai. Bisa disarankan untuk ditunda saat kas kurang."},
+ {id:"P6",area:"Proyek",title:"Lihat detail rumah",roles:["owner","staff"],screen:"Proyek › detail",steps:["Buka daftar proyek","Klik nama rumah"],rules:"Staf tidak melihat nilai kontrak.",impact:"Menampilkan tiga angka, rencana, perkiraan selesai, borongan, dan daftar pekerjaan."},
+ {id:"O1",area:"Opname",title:"Isi opname (oleh pemilik)",roles:["owner"],screen:"Proyek › Isi opname",steps:["Isi poin tiap pekerjaan yang maju","Pilih penyebab kalau di bawah rencana","Kirim"],rules:"Poin tidak boleh minus atau melebihi sisa bobot pekerjaan.",impact:"Langsung menaikkan progres, bayaran tukang, dan perkiraan selesai."},
+ {id:"O2",area:"Opname",title:"Isi opname (oleh staf)",roles:["staff"],screen:"Proyek › Isi opname",steps:["Sama seperti pemilik"],rules:"Sama.",impact:"Belum dihitung sampai pemilik menyetujui."},
+ {id:"O3",area:"Opname",title:"Setujui atau tolak opname",roles:["owner"],screen:"Proyek › detail",steps:["Lihat opname yang menunggu","Setujui atau tolak"],rules:"Hanya pemilik.",impact:"Disetujui → dihitung. Ditolak → tidak pernah dihitung."},
+ {id:"M1",area:"Uang",title:"Catat uang masuk atau keluar (pemilik)",roles:["owner"],screen:"Uang › Catat uang",steps:["Pilih jenis: uang dari klien, material, borongan, upah harian, kas kecil, biaya lain, pinjaman/pengembalian/ambil pemilik, bayar toko","Pilih proyek dan rekening","Isi jumlah dan tanggal"],rules:"Bayar toko wajib memilih tokonya.",impact:"Saldo, biaya rumah, uang masuk, dan ramalan berubah."},
+ {id:"M2",area:"Uang",title:"Catat uang (staf)",roles:["staff"],screen:"Uang › Catat uang",steps:["Jenisnya terbatas untuk kebutuhan lapangan","Rekening boleh dikosongkan, nanti diisi pemilik"],rules:"—",impact:"Belum dihitung sampai dikonfirmasi."},
+ {id:"M3",area:"Uang",title:"Konfirmasi catatan staf",roles:["owner"],screen:"Uang › Catat uang",steps:["Lihat yang menunggu","Pilih rekening kalau kosong","Konfirmasi atau tolak"],rules:"Wajib ada rekening.",impact:"Masuk ke saldo dan biaya."},
+ {id:"M4",area:"Uang",title:"Belanja kredit (bayar nanti)",roles:["owner","staff"],screen:"Uang › Catat uang",steps:["Pilih toko dan proyek (kosong = masuk gudang)","Isi jumlah","Jatuh tempo boleh kosong (pakai tempo toko)"],rules:"Dari staf: menunggu konfirmasi.",impact:"Biaya rumah naik sekarang; uangnya keluar nanti saat jatuh tempo."},
+ {id:"M5",area:"Uang",title:"Konfirmasi belanja kredit staf",roles:["owner"],screen:"Uang › Catat uang",steps:["Konfirmasi atau tolak"],rules:"—",impact:"Masuk ke utang toko dan biaya rumah."},
+ {id:"M6",area:"Uang",title:"Pindah material dari gudang",roles:["owner"],screen:"Uang › Catat uang",steps:["Pilih rumah tujuan","Isi nilai material"],rules:"—",impact:"Nilai gudang turun, biaya rumah naik."},
+ {id:"J1",area:"Janji & tagihan",title:"Catat janji bayar klien",roles:["owner"],screen:"Uang › Janji klien",steps:["Pilih proyek","Isi jumlah dan tanggal janji"],rules:"—",impact:"Satu-satunya uang masuk yang dianggap pasti di ramalan."},
+ {id:"J2",area:"Janji & tagihan",title:"Tandai uang sudah diterima",roles:["owner"],screen:"Uang › Janji klien",steps:["Pilih rekening dan tanggal terima"],rules:"—",impact:"Saldo naik dan janji keluar dari ramalan."},
+ {id:"J3",area:"Janji & tagihan",title:"Janji yang lewat tanggal",roles:["system"],screen:"Otomatis",steps:["Janji yang tanggalnya sudah lewat tapi belum dibayar dianggap ingkar"],rules:"—",impact:"Tidak dihitung di ramalan dan memunculkan peringatan."},
+ {id:"J4",area:"Janji & tagihan",title:"Catat tagihan yang akan dibayar",roles:["owner"],screen:"Uang › Janji klien",steps:["Pilih jenis tagihan","Isi jumlah","Tanggal boleh kosong"],rules:"—",impact:"Bertanggal → masuk ramalan. Tanpa tanggal → ditampilkan sebagai tagihan tanpa jadwal."},
+ {id:"J5",area:"Janji & tagihan",title:"Tandai tagihan selesai",roles:["owner"],screen:"Uang › Janji klien",steps:["Klik selesai"],rules:"—",impact:"Keluar dari ramalan."},
+ {id:"T1",area:"Toko",title:"Tambah atau ubah toko",roles:["owner"],screen:"Uang › Toko",steps:["Isi nama toko","Pilih cara bayar: per nota atau cicilan mingguan","Isi tempo atau cicilan"],rules:"Cicilan wajib diisi jumlahnya.",impact:"Menentukan kapan utang toko muncul di ramalan."},
+ {id:"K1",area:"Tim",title:"Tambah anggota",roles:["owner"],screen:"Tim",steps:["Orangnya mendaftar dulu","Masukkan emailnya","Pilih peran staf atau pemilik"],rules:"Orangnya harus sudah punya akun.",impact:"—"},
+ {id:"K2",area:"Tim",title:"Hapus anggota",roles:["owner"],screen:"Tim",steps:["Klik Hapus"],rules:"Tidak bisa menghapus diri sendiri.",impact:"—"},
+ {id:"K3",area:"Tim",title:"Kunci akses untuk asisten AI",roles:["owner"],screen:"Tim",steps:["Beri nama","Salin kuncinya (hanya tampil sekali)","Cabut kalau tidak dipakai"],rules:"Kunci staf: catatannya menunggu. Kunci pemilik: langsung berlaku.",impact:"Asisten AI atau program lain bisa mencatat data atas nama pengguna."},
+ {id:"D1",area:"Beranda",title:"Lihat posisi kas",roles:["owner"],screen:"Beranda",steps:["Buka Beranda"],rules:"Staf langsung diarahkan ke Proyek.",impact:"Saldo, batas aman, titik terendah, peringatan, ramalan 12 minggu, tiga angka per rumah."},
+ {id:"D2",area:"Beranda",title:"Lihat ketepatan ramalan",roles:["owner"],screen:"Beranda",steps:["Muncul setelah beberapa minggu"],rules:"—",impact:"Ramalan minggu lalu dibandingkan dengan saldo sebenarnya."},
+ {id:"N1",area:"Beranda",title:"Nyalakan notifikasi HP",roles:["owner"],screen:"Beranda",steps:["Klik nyalakan notifikasi","Izinkan di browser (iPhone: tambahkan ke Layar Utama dulu)"],rules:"—",impact:"Menerima peringatan pagi dan ringkasan mingguan."},
+ {id:"N2",area:"Beranda",title:"Pemeriksaan pagi",roles:["system"],screen:"Otomatis, 07:00",steps:["Periksa semua kondisi","Kirim notifikasi untuk masalah mendesak yang baru"],rules:"Satu masalah hanya dikirim sekali.",impact:"—"},
+ {id:"N3",area:"Beranda",title:"Ringkasan akhir minggu",roles:["system"],screen:"Otomatis, 16:00",steps:["Simpan ramalan minggu ini","Kirim ringkasan kas minggu depan"],rules:"—",impact:"Dasar perhitungan ketepatan ramalan."},
+];
+const areas = [...new Set(UC.map(u => u.area))];
+$("ucArea").innerHTML += areas.map(a => `<option>${a}</option>`).join("");
+let ucRole = "all";
+function renderUC() {
+  const q = $("ucSearch").value.toLowerCase(), area = $("ucArea").value;
+  const list = UC.filter(u => (ucRole === "all" || u.roles.includes(ucRole)) && (!area || u.area === area) && (!q || JSON.stringify(u).toLowerCase().includes(q)));
+  $("ucCount").textContent = `${list.length} dari ${UC.length} fitur`;
+  $("ucList").innerHTML = list.map(u => `<div class="card uc">
+    <div class="head"><div><div class="area">${u.area} · ${u.screen}</div><h3 style="margin-top:4px">${u.title}</h3></div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${pills(u.roles)}</div></div>
+    <div class="small"><span class="muted">Pengaruh ke angka:</span> ${u.impact}</div>
+    <details><summary>Lihat langkah</summary>
+      <ol class="small">${u.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      <dl class="kv"><dt>Aturan</dt><dd>${u.rules}</dd></dl>
+    </details></div>`).join("") || `<div class="card muted">Tidak ada fitur yang cocok.</div>`;
+}
+$("ucSearch").oninput = renderUC; $("ucArea").onchange = renderUC;
+document.querySelectorAll("#ucRole .chip").forEach(c => c.onclick = () => { ucRole = c.dataset.r; document.querySelectorAll("#ucRole .chip").forEach(x => x.classList.toggle("on", x === c)); renderUC(); });
+renderUC();
+
+/* ---------- flow ---------- */
+const NODES = [
+ {k:"daftar",x:20,y:40,t:"Daftar / Masuk",s:"Google atau email",r:["owner","staff"],uc:["A1","A2","A3"]},
+ {k:"perusahaan",x:220,y:40,t:"Buat perusahaan",s:"zona waktu, awal minggu",r:["owner"],uc:["S1","A4"]},
+ {k:"beranda",x:420,y:40,t:"Beranda",s:"panduan, lalu posisi kas",r:["owner"],uc:["S2","D1","D2"]},
+ {k:"rekening",x:640,y:40,t:"Rekening",s:"saldo, cocokkan",r:["owner"],uc:["R1","R2","R3"]},
+ {k:"toko",x:860,y:40,t:"Toko",s:"per nota / cicilan",r:["owner"],uc:["T1"]},
+ {k:"tim",x:20,y:190,t:"Tim",s:"staf, asisten AI",r:["owner"],uc:["K1","K2","K3"]},
+ {k:"proyek",x:220,y:190,t:"Proyek",s:"kontrak, borongan",r:["owner","staff"],uc:["P1","P2","P3","P4","P5","P6"]},
+ {k:"opname",x:420,y:190,t:"Opname mingguan",s:"poin tiap pekerjaan",r:["owner","staff"],uc:["O1","O2","O3"]},
+ {k:"uang",x:640,y:190,t:"Catat uang",s:"masuk, keluar, kredit",r:["owner","staff"],uc:["M1","M2","M3","M4","M5","M6"]},
+ {k:"janji",x:860,y:190,t:"Janji & tagihan",s:"janji klien, tagihan",r:["owner","system"],uc:["J1","J2","J3","J4","J5"]},
+ {k:"setuju",x:420,y:340,t:"Persetujuan pemilik",s:"catatan dari staf",r:["owner"],uc:["O3","M3","M5"]},
+ {k:"hitung",x:640,y:340,t:"Mesin hitung",s:"progres, anggaran, ramalan",r:["system"],uc:["D1"]},
+ {k:"aturan",x:860,y:340,t:"Peringatan & saran",s:"8 kondisi",r:["system"],uc:["N2"]},
+ {k:"dasbor",x:420,y:470,t:"Beranda terisi",s:"ramalan 12 minggu",r:["owner"],uc:["D1","D2"]},
+ {k:"notif",x:860,y:470,t:"Notifikasi HP",s:"pagi & akhir minggu",r:["owner","system"],uc:["N1","N2","N3"]},
+];
+const EDGES = [["daftar","perusahaan"],["perusahaan","beranda"],["beranda","rekening"],["rekening","toko"],["beranda","proyek"],["proyek","opname"],["opname","uang"],["uang","janji"],
+ ["opname","setuju",1],["uang","setuju",1],["setuju","hitung"],["opname","hitung"],["uang","hitung"],["janji","hitung"],["rekening","hitung"],["toko","janji"],["hitung","aturan"],["aturan","notif"],["hitung","dasbor"],["tim","proyek"]];
+const W = 190, H = 58, byK = Object.fromEntries(NODES.map(n => [n.k, n]));
+let flowRole = "all", flowSel = "opname";
+function drawFlow() {
+  const vis = n => flowRole === "all" || n.r.includes(flowRole);
+  const anchor = (a, b) => {
+    const ax = a.x + W / 2, ay = a.y + H / 2, bx = b.x + W / 2, by = b.y + H / 2, dx = bx - ax, dy = by - ay;
+    const sx = Math.abs(dx) * H > Math.abs(dy) * W;
+    return [sx ? [ax + Math.sign(dx) * W / 2, ay] : [ax, ay + Math.sign(dy) * H / 2], sx ? [bx - Math.sign(dx) * (W / 2 + 3), by] : [bx, by - Math.sign(dy) * (H / 2 + 3)]];
+  };
+  let s = `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>`;
+  for (const [a, b, d] of EDGES) {
+    const A = byK[a], B = byK[b], [p1, p2] = anchor(A, B);
+    s += `<path class="edge ${d ? "dash" : ""}" style="opacity:${vis(A) && vis(B) ? 1 : .1}" d="M${p1[0]},${p1[1]} L${p2[0]},${p2[1]}"/>`;
+  }
+  for (const n of NODES) {
+    const col = n.r[0] === "owner" ? "var(--owner)" : n.r[0] === "staff" ? "var(--staff)" : "var(--system)";
+    s += `<g class="node ${n.k === flowSel ? "on" : ""}" data-k="${n.k}" style="opacity:${vis(n) ? 1 : .18}" tabindex="0" role="button" aria-label="${n.t}">
+      <rect class="bg" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="14"/>
+      <circle cx="${n.x + 20}" cy="${n.y + H / 2}" r="6" style="fill:${col}"/>
+      <text x="${n.x + 34}" y="${n.y + 25}">${n.t}</text><text class="sub" x="${n.x + 34}" y="${n.y + 43}">${n.s}</text></g>`;
+  }
+  $("flowSvg").innerHTML = s;
+  $("flowSvg").querySelectorAll(".node").forEach(g => { g.onclick = () => { flowSel = g.dataset.k; drawFlow(); }; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") g.onclick(); }; });
+  const n = byK[flowSel], ucs = UC.filter(u => n.uc.includes(u.id));
+  $("flowDetail").innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">${n.t}</h3>${pills(n.r)}</div><p class="small muted">${n.s}</p>
+    <div class="grid g2">${ucs.map(u => `<div style="padding:12px;border-radius:14px;background:var(--surface-2)"><b class="small">${u.title}</b> ${pills(u.roles)}<div class="small muted" style="margin-top:4px">${u.impact}</div></div>`).join("")}</div>`;
+}
+document.querySelectorAll("#roleFlow .chip").forEach(c => c.onclick = () => { flowRole = c.dataset.r; document.querySelectorAll("#roleFlow .chip").forEach(x => x.classList.toggle("on", x === c)); drawFlow(); });
+drawFlow();
+
+/* ---------- states & perms ---------- */
+const STATES = [
+ {t:"Opname",s:["Menunggu","Disetujui / Ditolak"],n:"Dari pemilik langsung disetujui. Hanya yang disetujui yang dihitung."},
+ {t:"Catatan uang",s:["Menunggu","Dikonfirmasi / Ditolak"],n:"Konfirmasi wajib memilih rekening. Hanya yang dikonfirmasi masuk saldo dan biaya."},
+ {t:"Belanja kredit",s:["Menunggu","Dikonfirmasi / Ditolak"],n:"Yang dikonfirmasi menambah biaya rumah dan utang toko."},
+ {t:"Janji bayar klien",s:["Terbuka","Diterima / Ingkar"],n:"Kalau tanggalnya lewat tanpa pembayaran, otomatis dianggap ingkar."},
+ {t:"Tagihan yang akan dibayar",s:["Belum","Selesai"],n:"Tanpa tanggal = tagihan tanpa jadwal, tidak masuk ramalan."},
+ {t:"Peringatan",s:["Aktif","Selesai"],n:"Tertutup sendiri saat masalahnya sudah tidak ada."},
+];
+$("stateList").innerHTML = STATES.map(x => `<div class="card"><h3>${x.t}</h3><div class="state" style="margin:8px 0">${x.s.map((v, i) => (i ? '<span class="a">→</span>' : "") + `<span class="s">${v}</span>`).join("")}</div><p class="small muted" style="margin:0">${x.n}</p></div>`).join("");
+const PERM = [["Lihat Beranda dan ramalan","✓","—"],["Buat proyek, addendum, margin","✓","—"],["Lihat proyek","✓ termasuk kontrak","✓ hanya target belanja"],["Isi opname","✓ langsung berlaku","✓ menunggu persetujuan"],["Setujui catatan staf","✓","—"],["Catat uang","✓ semua jenis","✓ jenis lapangan, menunggu"],["Belanja kredit","✓","✓ menunggu"],["Rekening, janji klien, toko","✓","—"],["Tim dan kunci asisten AI","✓","—"]];
+$("permTable").innerHTML = `<tr><th>Aksi</th><th>Pemilik</th><th>Staf</th></tr>` + PERM.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+/* ---------- opname ---------- */
+const OPI = [{n:"Persiapan",w:3,s:0,d:.1,done:3},{n:"Pondasi",w:12,s:.05,d:.2,done:12},{n:"Struktur",w:25,s:.2,d:.3,done:18},{n:"Dinding",w:20,s:.35,d:.3,done:6},{n:"Atap",w:15,s:.5,d:.2,done:0},{n:"Finishing",w:20,s:.65,d:.35,done:0},{n:"Garansi",w:5,s:1,d:0,done:0,ret:true}];
+const OP_TARGET = 16;
+$("opTargetLbl").textContent = OP_TARGET;
+$("opTable").innerHTML = `<tr><th>Pekerjaan</th><th>Bobot</th><th>Sudah</th><th>Minggu ini</th></tr>` + OPI.map((it, i) => `<tr><td>${it.n}${it.ret ? ' <span class="small muted">(ditahan)</span>' : ""}</td><td>${it.w}</td><td>${it.done}</td><td><input type="number" step="0.5" min="0" data-i="${i}" value="${[0,0,3,4,0,0,0][i]}" style="width:84px;margin-left:auto"><div class="err" id="operr${i}"></div></td></tr>`).join("");
+function calcOpname() {
+  let doneAll = 0, doneCons = 0, consW = 0, planned = 0;
+  const wk = num("opWeek"); $("opWeekLbl").textContent = wk;
+  const t = Math.min(Math.max(wk / OP_TARGET, 0), 1);
+  OPI.forEach((it, i) => {
+    const p = Number(document.querySelector(`#opTable input[data-i="${i}"]`).value) || 0;
+    const over = it.done + p > it.w, neg = p < 0;
+    $("operr" + i).textContent = neg ? "Tidak boleh minus" : over ? `Maks ${it.w - it.done}` : "";
+    const ok = !over && !neg ? p : 0;
+    doneAll += it.done + ok;
+    if (!it.ret) { doneCons += it.done + ok; consW += it.w; }
+    planned += it.d <= 0 ? (t >= it.s ? it.w : 0) : it.w * Math.min(Math.max((t - it.s) / it.d, 0), 1);
+  });
+  const phys = doneCons / consW * 100, behind = doneAll < planned;
+  $("opResult").innerHTML = `<div class="grid g3"><div><div class="small muted">Progres fisik</div><div class="big num" style="color:var(--blue)">${pct(phys)}</div></div><div><div class="small muted">Rencana minggu ${wk}</div><div class="big num">${pct(planned)}</div></div></div>
+    <div style="position:relative;margin:16px 0 6px"><div class="bar" style="height:14px"><i style="width:${Math.min(doneAll,100)}%;background:var(--grad)"></i></div><div style="position:absolute;top:-4px;left:${Math.min(planned,100)}%;width:2px;height:22px;background:var(--text)"></div></div>
+    <div class="small muted">Garis hitam = posisi seharusnya menurut rencana</div>
+    <div class="find ${behind ? "" : "good"}" style="margin-top:12px">${behind ? `Tertinggal ${pct(planned - doneAll)} dari rencana. Mandor wajib memilih penyebabnya.` : "Sesuai atau lebih cepat dari rencana. 👍"}</div>`;
+}
+document.querySelectorAll("#opTable input").forEach(i => i.oninput = calcOpname); $("opWeek").oninput = calcOpname; calcOpname();
+
+/* ---------- projection ---------- */
+function calcProj() {
+  const series = $("prSeries").value.split(",").map(x => Number(x.trim()) || 0);
+  const target = num("prTarget"), recentN = Math.max(num("prRecent"), 1);
+  const cum = series.reduce((a, b) => a + b, 0), active = series.filter(x => x > 0).length;
+  let html;
+  if (cum >= target) html = `<div class="find good">Sudah selesai (${pct(cum)}).</div>`;
+  else if (active < 3) html = `<div class="find">Baru ${active} minggu ada kemajuan. Data belum cukup, jadi aplikasi memakai tanggal target dan menandainya <b>perkiraan kasar</b>.</div>`;
+  else {
+    const first = series.findIndex(x => x > 0), span = series.length - first;
+    const overall = cum / span, recent = series.slice(-recentN).reduce((a, b) => a + b, 0) / recentN, rem = target - cum;
+    const wk = p => p > 0 ? Math.ceil(rem / p) : null;
+    const card = (l, p, main) => `<div style="padding:12px;border-radius:14px;background:${main ? "var(--grad-soft)" : "var(--surface-2)"}"><div class="small muted">${l}</div><div class="big num" style="font-size:${main ? 26 : 20}px">${wk(p) === null ? "–" : wk(p) + " mgg"}</div><div class="small muted">${pct(p)} / minggu</div></div>`;
+    html = `<div class="grid g3">${card("Cepat", Math.max(recent, overall))}${card("Paling mungkin", (recent + overall) / 2, true)}${card("Lambat", Math.min(recent, overall))}</div><p class="small muted">Sudah ${pct(cum)}, kurang ${pct(rem)} lagi.</p>`;
+  }
+  let run = 0; const pts = series.map((v, i) => [i, run += v]);
+  const max = Math.max(target, run, 1), w = 320, h = 90;
+  const path = pts.map(([i, v], k) => `${k ? "L" : "M"}${(i / Math.max(series.length - 1, 1)) * w},${h - v / max * h}`).join(" ");
+  $("prResult").innerHTML = `<svg viewBox="-2 -6 ${w + 4} ${h + 12}" style="width:100%;height:110px"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><line x1="0" x2="${w}" y1="${h - target / max * h}" y2="${h - target / max * h}" stroke="var(--danger)" stroke-dasharray="4 3"/><text x="${w}" y="${h - target / max * h - 4}" text-anchor="end" font-size="10" fill="var(--danger)">selesai ${target}%</text><path d="${path}" fill="none" stroke="url(#pg)" stroke-width="3" stroke-linecap="round"/></svg>` + html;
+}
+["prSeries","prTarget","prRecent"].forEach(id => $(id).oninput = calcProj); calcProj();
+
+/* ---------- borongan ---------- */
+function calcBor() {
+  const total = num("bgArea") * num("bgRate") + num("bgAdd"), paid = total * num("bgDone") / 100, ret = total * Math.max(num("bgRet") - num("bgRetDone"), 0) / 100;
+  $("bgResult").innerHTML = `<div class="small muted">Total borongan</div><div class="big num">${rp(total)}</div>
+    <div class="bar" style="height:14px;margin:12px 0 6px"><i style="width:${Math.min(num("bgDone"),100)}%;background:var(--grad)"></i></div>
+    <table><tr><td>Sudah dibayar ke tukang</td><td><b>${rp(paid)}</b></td></tr><tr><td>Sisa</td><td>${rp(total - paid)}</td></tr><tr><td>Ditahan untuk garansi</td><td class="warn">${rp(ret)}</td></tr><tr><td>Contoh: minggu ini maju 5 poin, bayar tukang</td><td><b>${rp(total * .05)}</b></td></tr></table>`;
+}
+["bgArea","bgRate","bgAdd","bgDone","bgRet","bgRetDone"].forEach(id => $(id).oninput = calcBor); calcBor();
+
+/* ---------- budget ---------- */
+function calcBudget() {
+  const contract = num("bdContract") + num("bdAdd"), margin = contract * num("bdMargin") / 100, budget = contract - margin, ceiling = budget - num("bdBor");
+  const phys = num("bdPhys"), cost = budget > 0 ? num("bdSpent") / budget * 100 : 0, inc = contract > 0 ? num("bdRecv") / contract * 100 : 0;
+  const row = (l, v, c) => `<div class="tw"><span class="muted">${l}</span><div class="bar"><i style="width:${Math.min(Math.max(v,0),100)}%;background:${c}"></i></div><b style="text-align:right" class="num">${pct(v)}</b></div>`;
+  const w = [];
+  if (cost - phys > 15) w.push(`<div class="find"><b>Biaya mendahului progres.</b> Biaya sudah ${pct(cost)} padahal rumah baru ${pct(phys)}.</div>`);
+  if (phys - inc > 20) w.push(`<div class="find"><b>Segera tagih klien.</b> Rumah sudah ${pct(phys)} tapi uang masuk baru ${pct(inc)}.</div>`);
+  if (ceiling > 0 && num("bdMat") > ceiling) w.push(`<div class="find crit"><b>Material melewati plafon</b> ${rp(ceiling)}.</div>`);
+  $("bdResult").innerHTML = `<div class="grid g3"><div><div class="small muted">Anggaran biaya</div><div class="big num" style="font-size:20px">${jt(budget)}</div></div><div><div class="small muted">Plafon material</div><div class="big num" style="font-size:20px">${jt(ceiling)}</div></div><div><div class="small muted">Target untung</div><div class="big num" style="font-size:20px">${jt(margin)}</div></div></div>
+    <h3 style="margin-top:16px">Tiga angka</h3>${row("Progres fisik", phys, "var(--blue)")}${row("Biaya terpakai", cost, cost > phys + 15 ? "var(--danger)" : "var(--warn)")}${row("Uang masuk", inc, inc + 20 < phys ? "var(--danger)" : "var(--green)")}
+    ${w.join("") || '<div class="find good">Seimbang. Tidak ada peringatan untuk rumah ini.</div>'}`;
+}
+["bdContract","bdAdd","bdMargin","bdBor","bdSpent","bdMat","bdRecv","bdPhys"].forEach(id => $(id).oninput = calcBudget); calcBudget();
+
+/* ---------- account ---------- */
+function calcAcc() {
+  const book = num("acOpen") + num("acIn") - num("acOut"), diff = num("acReal") - book, bad = Math.abs(diff) > 500000;
+  $("acResult").innerHTML = `<div class="grid g3"><div><div class="small muted">Menurut catatan</div><div class="big num" style="font-size:20px">${rp(book)}</div></div><div><div class="small muted">Di bank</div><div class="big num" style="font-size:20px">${rp(num("acReal"))}</div></div><div><div class="small muted">Selisih</div><div class="big num ${bad ? "danger" : "ok"}" style="font-size:20px">${rp(diff)}</div></div></div>
+    <p class="small muted">${rp(num("acPend"))} catatan staf belum dikonfirmasi, jadi belum dihitung.</p>
+    <div class="find ${bad ? "" : "good"}">${bad ? "<b>Saldo tidak cocok.</b> Mungkin ada catatan yang lupa dikonfirmasi atau belum dicatat." : "Saldo cocok."}</div>`;
+}
+["acOpen","acIn","acOut","acPend","acReal"].forEach(id => $(id).oninput = calcAcc); calcAcc();
+
+/* ---------- supplier ---------- */
+function calcSup() {
+  const owed = Math.max(num("spBuy") - num("spPaid"), 0); let rows = "";
+  if ($("spMode").value === "instalment") {
+    let left = owed, i = 0; while (left > 0 && i < 12 && num("spInst") > 0) { const a = Math.min(num("spInst"), left); rows += `<tr><td>Minggu ${i + 1}</td><td>${rp(a)}</td></tr>`; left -= a; i++; }
+    if (left > 0) rows += `<tr><td class="muted">Masih tersisa setelah 12 minggu</td><td class="muted">${rp(left)}</td></tr>`;
+    if (num("spInst") <= 0) rows = `<tr><td colspan="2" class="danger">Isi cicilan per minggu.</td></tr>`;
+  } else rows = `<tr><td>Tiap nota</td><td>dibayar di tanggal jatuh temponya</td></tr>`;
+  $("spResult").innerHTML = `<div class="small muted">Utang ke toko</div><div class="big num">${rp(owed)}</div><table style="margin-top:10px">${rows}</table>`;
+}
+["spMode","spBuy","spPaid","spInst"].forEach(id => $(id).oninput = calcSup); calcSup();
+
+/* ---------- forecast ---------- */
+let PROM = [{w:2,a:60000000},{w:6,a:45000000},{w:-1,a:20000000}];
+var renderProm = function () {
+  $("fcPromises").innerHTML = `<table><tr><th>Minggu ke-</th><th>Jumlah</th><th></th></tr>` + PROM.map((p, i) => `<tr><td><input type="number" data-i="${i}" data-f="w" value="${p.w}" style="width:80px"></td><td><input type="number" data-i="${i}" data-f="a" value="${p.a}"></td><td><button class="chip" data-del="${i}" aria-label="Hapus">✕</button></td></tr>`).join("") + `</table>`;
+  $("fcPromises").querySelectorAll("input").forEach(el => el.oninput = () => { PROM[el.dataset.i][el.dataset.f] = Number(el.value) || 0; calcFc(); });
+  $("fcPromises").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { PROM.splice(+b.dataset.del, 1); renderProm(); calcFc(); });
+}
+$("fcAddP").onclick = () => { PROM.push({w:4,a:30000000}); renderProm(); calcFc(); };
+function calcFc() {
+  const N = 12, safeLevel = num("fcRoutine") * num("fcSafeWeeks");
+  const inS = Array(N).fill(0), inE = Array(N).fill(0), out = Array(N).fill(0);
+  const broken = PROM.filter(p => p.w < 1); let promised = 0;
+  PROM.forEach(p => { if (p.w >= 1 && p.w <= N) { inS[p.w - 1] += p.a; promised += p.a; } });
+  let left = num("fcBor"); const weekly = num("fcBorTot") * num("fcPace") / 100;
+  for (let i = 1; i < N && left > 0 && weekly > 0; i++) { const a = Math.min(weekly, left); out[i] += a; left -= a; }
+  let sl = num("fcSupLeft");
+  for (let i = 0; i < N && sl > 0 && num("fcSup") > 0; i++) { const a = Math.min(num("fcSup"), sl); out[i] += a; sl -= a; }
+  const end = Math.max(Math.min(num("fcRemEnd"), N), 2), cnt = end - 1, base = Math.floor(num("fcRem") / cnt);
+  for (let i = 1; i < end; i++) out[i] += base;
+  out[end - 1] += num("fcRem") - base * cnt;
+  if (num("fcHistN") >= 3) {
+    let lft = num("fcOut") - promised, d = num("fcGap") - num("fcSince"); const gap = Math.max(num("fcGap"), 1);
+    while (d < 0) d += gap;
+    while (lft > 0 && d < N * 7) { const a = Math.min(num("fcAvg"), lft); inE[Math.floor(d / 7)] += a; lft -= a; d += gap; }
+  }
+  let bS = num("fcBal"), bE = num("fcBal"); const rows = [], cS = [], cE = [];
+  for (let i = 0; i < N; i++) {
+    const oS = bS; bS += inS[i] - out[i]; bE += inS[i] + inE[i] - out[i]; cS.push(bS); cE.push(bE);
+    const tone = bS < 0 ? "danger" : bS < safeLevel ? "warn" : "ok";
+    rows.push(`<tr><td>Minggu ${i + 1}</td><td>${jt(oS)}</td><td class="ok">${inS[i] ? "+" + jt(inS[i]) : "–"}</td><td>${out[i] ? "−" + jt(out[i]) : "–"}</td><td class="${tone}"><b>${jt(bS)}</b></td><td class="muted">${inE[i] ? "+" + jt(inE[i]) : "–"}</td><td class="muted">${jt(bE)}</td></tr>`);
+  }
+  $("fcTable").innerHTML = `<tr><th>Minggu</th><th>Saldo awal</th><th>Masuk (janji)</th><th>Keluar</th><th>Saldo akhir (aman)</th><th>Masuk tebakan</th><th>Saldo akhir (perkiraan)</th></tr>` + rows.join("");
+  const all = [...cS, ...cE, safeLevel, 0, num("fcBal")], mx = Math.max(...all), mn = Math.min(...all), W2 = 545, H2 = 215, L = 14;
+  const y = v => 14 + (mx - v) / ((mx - mn) || 1) * H2, x = i => L + i * (W2 - L) / (N - 1);
+  const line = arr => arr.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+  const area = `${line(cS)} L${x(N - 1)},${y(mn)} L${x(0)},${y(mn)} Z`;
+  $("fcChart").innerHTML = `<defs><linearGradient id="fa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="${y(safeLevel)}" width="560" height="${Math.max(y(mn) - y(safeLevel), 0)}" fill="var(--danger)" opacity=".06"/>
+    <line x1="0" x2="560" y1="${y(0)}" y2="${y(0)}" stroke="var(--border)"/>
+    <line x1="0" x2="560" y1="${y(safeLevel)}" y2="${y(safeLevel)}" stroke="var(--danger)" stroke-dasharray="6 5" stroke-width="1.5"/>
+    <text x="556" y="${y(safeLevel) - 6}" text-anchor="end" font-size="11" fill="var(--danger)" font-weight="600">batas aman ${jt(safeLevel)}</text>
+    <path d="${area}" fill="url(#fa)"/>
+    <path d="${line(cE)}" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <path d="${line(cS)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>
+    ${cS.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" stroke="var(--surface)" stroke-width="2" fill="${v < 0 ? "var(--danger)" : v < safeLevel ? "var(--warn)" : "var(--blue)"}"><title>Minggu ${i + 1}: ${rp(v)}</title></circle>`).join("")}
+    ${cS.map((_, i) => `<text x="${x(i)}" y="264" font-size="10" text-anchor="middle" fill="var(--muted)">${i + 1}</text>`).join("")}`;
+  const lowI = cS.indexOf(Math.min(...cS)), lowTone = cS[lowI] < 0 ? "danger" : cS[lowI] < safeLevel ? "warn" : "ok";
+  $("fcStats").innerHTML = [["Saldo sekarang", jt(num("fcBal")), ""], ["Batas aman", jt(safeLevel), ""], ["Titik terendah", `${jt(cS[lowI])}`, lowTone, `minggu ${lowI + 1}`], ["Tagihan belum dijanjikan", jt(Math.max(num("fcOut") - promised, 0)), ""]]
+    .map(([l, v, c, s]) => `<div style="padding:12px;border-radius:14px;background:var(--surface-2)"><div class="small muted">${l}</div><div class="num ${c}" style="font-size:18px;font-weight:800">${v}</div>${s ? `<div class="small muted">${s}</div>` : ""}</div>`).join("");
+  const f = [], wk = cS.findIndex(v => v < safeLevel);
+  if (wk >= 0) {
+    const short = safeLevel - cS[wk];
+    f.push(`<div class="find ${cS[wk] < 0 ? "crit" : ""}"><b>${cS[wk] < 0 ? "Kas akan minus" : "Kas akan menipis"} di minggu ${wk + 1}.</b> Diperkirakan ${rp(cS[wk])}, kurang ${rp(short)} dari batas aman.
+      <ol><li>Tagih klien yang rumahnya sudah jauh lebih maju dari pembayarannya.</li>${num("fcRem") ? "<li>Tunda belanja material yang belum dibutuhkan.</li>" : ""}${num("fcSupLeft") ? "<li>Minta tambahan tempo atau cicilan ke toko.</li>" : ""}<li>Jalan terakhir: uang pribadi pemilik ${rp(short)}.</li></ol></div>`);
+  }
+  broken.forEach(p => f.push(`<div class="find"><b>Klien ingkar janji.</b> ${rp(p.a)} sudah lewat tanggal dan tidak dihitung di ramalan.</div>`));
+  $("fcFind").innerHTML = f.join("") || '<div class="find good"><b>Aman.</b> Kas cukup untuk 12 minggu ke depan.</div>';
+}
+document.querySelectorAll("#p-ramalan .card input").forEach(el => { if (!el.closest("#fcPromises")) el.oninput = calcFc; });
+renderProm(); calcFc();
+
+/* ---------- rules ---------- */
+const RULES = [
+ ["💸","Kas akan menipis","Mendesak",true,"Saldo di ramalan (tampilan aman) turun di bawah batas aman pada minggu mana pun.","Muncul dengan 4 saran berurutan."],
+ ["🤝","Klien ingkar janji","Mendesak",true,"Tanggal janji bayar sudah lewat tapi uangnya belum masuk.","Hubungi klien dan catat janji baru."],
+ ["🧾","Lupa menagih","Penting",false,"Progres rumah lebih dari 20 poin di atas persentase uang masuk.","Tagih klien atau developer."],
+ ["📈","Biaya mendahului progres","Penting",false,"Biaya terpakai lebih dari 15 poin di atas progres fisik.","Cek pemborosan atau catatan yang salah."],
+ ["🧱","Material melewati plafon","Mendesak",true,"Belanja material sebuah rumah melebihi plafonnya (anggaran − borongan).","Hentikan belanja material untuk rumah itu."],
+ ["🔍","Lebih boros dari rumah lain","Penting",false,"Belanja satu kategori per poin progres lebih dari 1,5× rata-rata rumah sejenis (minimal 2 pembanding).","Cek harga atau kemungkinan material hilang."],
+ ["🏦","Saldo tidak cocok","Mendesak",true,"Saldo bank berbeda lebih dari Rp500.000 dari catatan.","Cari catatan yang hilang atau belum dikonfirmasi."],
+ ["👛","Pemilik mengambil terlalu banyak","Penting",false,"Total uang yang diambil pemilik melebihi untung yang sudah didapat.","Kurangi pengambilan."],
+];
+$("ruleList").innerHTML = RULES.map(r => `<div class="card" style="display:flex;gap:14px"><div class="icon" style="flex:none;margin:0">${r[0]}</div><div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">${r[1]}</h3><span class="pill" style="color:${r[2] === "Mendesak" ? "var(--danger)" : "var(--warn)"};background:color-mix(in srgb,${r[2] === "Mendesak" ? "var(--danger)" : "var(--warn)"} 12%,transparent)">${r[2]}</span>${r[3] ? '<span class="pill r-owner">notif HP</span>' : ""}</div>
+  <p class="small" style="margin:8px 0 4px"><b>Kapan muncul:</b> ${r[4]}</p><p class="small muted" style="margin:0"><b>Yang dilakukan:</b> ${r[5]}</p></div></div>`).join("");
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+ ["Opname","Pengecekan progres bangunan tiap minggu. Mandor mencatat berapa persen tiap pekerjaan sudah selesai."],
+ ["Bobot","Porsi tiap pekerjaan dari keseluruhan rumah. Contoh: atap 15 dari 100. Totalnya selalu 100."],
+ ["Poin","Berapa bagian dari bobot yang selesai minggu itu. Atap selesai separuh = 7,5 poin."],
+ ["Progres fisik","Persentase rumah yang sudah terbangun, dari jumlah poin opname yang disetujui."],
+ ["Borongan","Kontrak tukang dengan harga tetap per m². Tukang dibayar sesuai progres opname tiap minggu."],
+ ["Garansi / retensi","Bagian bayaran tukang yang ditahan sampai rumah selesai dan diperiksa."],
+ ["Addendum","Perubahan nilai kontrak setelah disepakati, bisa bertambah atau berkurang."],
+ ["Termin","Pembayaran bertahap dari klien atau developer, biasanya sesuai progres."],
+ ["Margin","Target keuntungan dalam persen dari nilai kontrak."],
+ ["Anggaran biaya","Batas total pengeluaran sebuah rumah: kontrak − target untung."],
+ ["Plafon material","Batas belanja material: anggaran − borongan tukang."],
+ ["Janji bayar","Kapan dan berapa klien bilang akan membayar. Dihitung sebagai uang masuk pasti."],
+ ["Belanja kredit","Beli material di toko dan bayar nanti, saat jatuh tempo atau dicicil."],
+ ["Kas kecil","Uang tunai kecil di lokasi untuk kebutuhan harian."],
+ ["Batas aman","Saldo minimal yang sebaiknya selalu ada: kira-kira 2 minggu pengeluaran rutin."],
+ ["Tampilan aman vs perkiraan","Aman hanya menghitung janji bayar yang pasti. Perkiraan menambah tebakan dari kebiasaan bayar klien."],
+ ["Kavling","Satu petak tanah atau rumah di perumahan. Di aplikasi disebut proyek."],
+ ["Gudang","Tempat material yang dibeli tanpa tujuan rumah tertentu."],
+ ["Pemilik / Staf","Pemilik bisa melakukan semuanya. Staf mencatat dari lapangan dan menunggu persetujuan."],
+];
+$("gloss").innerHTML = GLOSS.map(([t, d]) => `<div class="card"><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+
+/* ---------- readable money hints under big number inputs ---------- */
+function hints(root = document) {
+  root.querySelectorAll('input[type=number]').forEach(el => {
+    if (el.dataset.h) return; el.dataset.h = 1;
+    const h = document.createElement("span"); h.className = "small muted"; h.style.fontWeight = 500;
+    const upd = () => { const v = Number(el.value); h.textContent = Math.abs(v) >= 10000 ? rp(v) : ""; };
+    el.after(h); el.addEventListener("input", upd); upd();
+  });
+}
+hints();
+const _renderProm = renderProm; renderProm = function () { _renderProm(); hints($("fcPromises")); };
+renderProm();
+
+/* ---------- deep link ---------- */
+const start = location.hash.slice(1);
+if (start && $("p-" + start)) go(start);
+</script>
+</body>
+</html>
