@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../partials/journal.html?raw';
+
+const title = "Journal — Sofyan Arifin";
+const description = "Notes, side projects and reading from Sofyan Arifin — a creative engineer in Malang, Indonesia.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sofyan Arifin",
+  "jobTitle": "Senior Creative Engineer",
+  "description": "Notes, side projects and reading from Sofyan Arifin — a creative engineer in Malang, Indonesia.",
+  "url": "https://sfxarfn.github.io/journal/",
+  "alternateName": "sfxarfn",
+  "sameAs": [
+    "https://github.com/sfxarfn",
+    "https://www.linkedin.com/in/sofyanarifin/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Malang",
+    "addressCountry": "ID"
+  }
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]}>
+  <Fragment set:html={body} />
+</BaseLayout>

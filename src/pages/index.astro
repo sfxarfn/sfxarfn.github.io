@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import body from '../partials/home.html?raw';
+import css from '../partials/home.css?raw';
+
+const title = "Sofyan Arifin — Design Engineer & Frontend Engineer, Indonesia";
+const description = "Sofyan Arifin is a design engineer and frontend engineer in Malang, Indonesia, working where design engineering meets React Native and the web.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sofyan Arifin",
+  "jobTitle": "Senior Creative Engineer",
+  "description": "Sofyan Arifin is a design engineer and frontend engineer in Malang, Indonesia, working where design engineering meets React Native and the web.",
+  "url": "https://sfxarfn.github.io/",
+  "alternateName": "sfxarfn",
+  "sameAs": [
+    "https://github.com/sfxarfn",
+    "https://www.linkedin.com/in/sofyanarifin/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Malang",
+    "addressCountry": "ID"
+  }
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]}>
+  <style is:inline slot="head" set:html={css}></style>
+  <Fragment set:html={body} />
+</BaseLayout>

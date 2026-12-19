@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import body from '../partials/leapfrog-labs.html?raw';
+
+const title = "Leapfrog Labs — Product Design & Engineering Studio";
+const description = "A product design and engineering studio.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Leapfrog Labs",
+  "description": "A product design and engineering studio.",
+  "url": "https://sfxarfn.github.io/leapfrog-labs/"
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css", "/assets/css/leapfrog-labs.css"]}>
+  <Fragment set:html={body} />
+</BaseLayout>

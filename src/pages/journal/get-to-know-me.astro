@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../partials/journal-get-to-know-me.html?raw';
+
+const title = "Get to Know Me — Sofyan Arifin";
+const description = "What people usually discover about me in the first month, written down so you can get to know me a little sooner.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Get to Know Me",
+  "datePublished": "2026-07-28",
+  "author": {
+    "@type": "Person",
+    "name": "Sofyan Arifin",
+    "url": "https://sfxarfn.github.io/",
+    "sameAs": [
+      "https://github.com/sfxarfn",
+      "https://www.linkedin.com/in/sofyanarifin/"
+    ]
+  },
+  "url": "https://sfxarfn.github.io/journal/get-to-know-me/",
+  "description": "What people usually discover about me in the first month, written down so you can get to know me a little sooner.",
+  "mainEntityOfPage": "https://sfxarfn.github.io/journal/get-to-know-me/"
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]} ogType="article">
+  <Fragment set:html={body} />
+</BaseLayout>

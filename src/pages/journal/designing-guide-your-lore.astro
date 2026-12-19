@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../partials/journal-designing-guide-your-lore.html?raw';
+
+const title = "Designing an AI Story That Still Feels Like Yours — Sofyan Arifin";
+const description = "Keeping that loop simple became the main design constraint. The machinery behind it could become complicated; the reading experience could not.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Designing an AI Story That Still Feels Like Yours",
+  "datePublished": "2026-07-31",
+  "author": {
+    "@type": "Person",
+    "name": "Sofyan Arifin",
+    "url": "https://sfxarfn.github.io/",
+    "sameAs": [
+      "https://github.com/sfxarfn",
+      "https://www.linkedin.com/in/sofyanarifin/"
+    ]
+  },
+  "url": "https://sfxarfn.github.io/journal/designing-guide-your-lore/",
+  "description": "Keeping that loop simple became the main design constraint. The machinery behind it could become complicated; the reading experience could not.",
+  "mainEntityOfPage": "https://sfxarfn.github.io/journal/designing-guide-your-lore/"
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]} ogType="article">
+  <Fragment set:html={body} />
+</BaseLayout>

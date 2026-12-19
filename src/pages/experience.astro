@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import body from '../partials/experience.html?raw';
+
+const title = "Journey — Sofyan Arifin, Mobile & Frontend Engineer";
+const description = "Eleven years across two companies, from junior consultant to mobile engineering team lead. React Native and frontend engineer in Malang, Indonesia.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sofyan Arifin",
+  "jobTitle": "Mobile Engineer Team Lead",
+  "description": "Eleven years across two companies, from junior consultant to mobile engineering team lead. React Native and frontend engineer in Malang, Indonesia.",
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "EdgeProp Singapore",
+      "url": "https://www.edgeprop.sg/"
+    },
+    {
+      "@type": "Organization",
+      "name": "Anabatic Technologies",
+      "url": "https://www.anabatic.com/"
+    }
+  ],
+  "alumniOf": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "Mercu Buana University"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "Telkom Schools Malang"
+    }
+  ],
+  "hasOccupation": [
+    {
+      "@type": "Occupation",
+      "name": "Mobile Engineer Team Lead",
+      "description": "I set the bar a release has to clear — review standards, quality gates, error tracking that surfaces a leak before a user does. The rest of my time goes to the team, and to how people search: by map, by MRT line, by what's around the place."
+    },
+    {
+      "@type": "Occupation",
+      "name": "Senior Mobile Engineer",
+      "description": "I moved the app off React Native 0.6x and rewrote its class components as functions, then built our own over-the-air update system on S3 — a critical fix now ships in minutes instead of waiting out an App Store review. It was also the year I stopped only receiving specs and started sitting in the room where they get decided."
+    },
+    {
+      "@type": "Occupation",
+      "name": "Mobile Engineer",
+      "description": "My first year went into learning the EdgeProp app from the inside — reading a React Native codebase I hadn't written, after four years of C# and server-rendered pages, until I could change it without breaking it."
+    },
+    {
+      "@type": "Occupation",
+      "name": "Software Engineer",
+      "description": "I built the internal portal Anabatic ran its own people on — employee records, department data, one place instead of five. End to end meant the schema underneath and the screens on top were both mine, along with every decision in between about what a form accepts and what it refuses. The people using it worked at the same company, so a rough edge came back to me directly rather than as a ticket from a stranger."
+    },
+    {
+      "@type": "Occupation",
+      "name": "Junior Software Engineer",
+      "description": "I started writing the helpdesk portal instead of only keeping it running, and picked up other projects alongside it. Small pieces, closely reviewed — which is what a first step up should be. Reading was still most of the work: a change that looked like two lines would turn out to touch a screen, a query, and something further down that quietly depended on both."
+    },
+    {
+      "@type": "Occupation",
+      "name": "Junior Consultant",
+      "description": "My first job out of vocational school: support and maintenance on Anabatic's customer helpdesk portal. I fixed what broke, and learned the codebase by being the one who had to. Nobody gives a new hire a tour of a system — you get a report that something is wrong, a repository you have never opened, and you work backwards until the two agree."
+    }
+  ],
+  "url": "https://sfxarfn.github.io/experience/",
+  "alternateName": "sfxarfn",
+  "sameAs": [
+    "https://github.com/sfxarfn",
+    "https://www.linkedin.com/in/sofyanarifin/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Malang",
+    "addressCountry": "ID"
+  }
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]}>
+  <Fragment set:html={body} />
+</BaseLayout>

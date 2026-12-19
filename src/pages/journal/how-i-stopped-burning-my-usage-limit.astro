@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../partials/journal-how-i-stopped-burning-my-usage-limit.html?raw';
+
+const title = "How I Stopped Burning My Usage Limit — Sofyan Arifin";
+const description = "Stop paying premium rates for cheap work, and stop building before the plan has earned the right to be built.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How I Stopped Burning My Usage Limit",
+  "datePublished": "2026-07-28",
+  "author": {
+    "@type": "Person",
+    "name": "Sofyan Arifin",
+    "url": "https://sfxarfn.github.io/",
+    "sameAs": [
+      "https://github.com/sfxarfn",
+      "https://www.linkedin.com/in/sofyanarifin/"
+    ]
+  },
+  "url": "https://sfxarfn.github.io/journal/how-i-stopped-burning-my-usage-limit/",
+  "description": "Stop paying premium rates for cheap work, and stop building before the plan has earned the right to be built.",
+  "mainEntityOfPage": "https://sfxarfn.github.io/journal/how-i-stopped-burning-my-usage-limit/"
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} stylesheets={["/assets/css/site.css"]} ogType="article">
+  <Fragment set:html={body} />
+</BaseLayout>
