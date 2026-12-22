@@ -20,6 +20,7 @@ Every car body is a third-party model used under a Creative Commons licence.
   formula e gen2 spark srt05e
     by amogusstrikesback2  https://sketchfab.com/amogusstrikesback2
     https://sketchfab.com/3d-models/formula-e-gen2-spark-srt05e-142db33715cd4cc394e603f146243d1a
+    changed: recoloured to match the author's own render
 
 -- CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/) --
 
