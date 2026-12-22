@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PURPLE SECTOR — Formula Racing</title>
+<meta name="theme-color" content="#00A19B">
+<meta name="description" content="Purple Sector — browser Formula racing. Seven circuits, online rooms, buttery-smooth driving.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308191a'/%3E%3Cpath d='M9 24V8h7a5.5 5.5 0 0 1 0 11h-3v5z' fill='%2300a19b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
+  <script type="module" crossorigin src="./assets/index-D238u5q9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-gOKxsA_v.css">
+</head>
+<body>
+<!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
+     the page (loop/menu.js), so this is what stands in for the world being rebuilt. -->
+<div id="bootCover"><span>PURPLE SECTOR</span><b>PREPARING…</b></div>
+<canvas id="c"></canvas>
+<div id="desktopGate"><div class="gateCard"><h2>PURPLE SECTOR</h2><p>Lights are ready — this build is tuned for desktop keyboard racing. Open it on a laptop or desktop browser for the full cockpit view, smoother steering control, and the complete high-speed experience.</p></div></div>
+<div id="menuRoot"></div><!-- src/menu/ renders #startMenu here, before any module reads it -->
+<!-- The HUD is three absolutely-positioned columns; the panels inside them are static and
+     stack with flex, so a panel that shows or hides (the tower off the clock modes, the
+     tyre strategy panel outside a weekend) cannot leave a hole or overlap its neighbour. -->
+<!-- The head carries the position/medal readout, so the tower stays up in the clock modes
+     with only its rows hidden (sim/reset.js) — there is no running order to show there. -->
+<div id="hudLeft">
+  <div id="raceTower"><div class="towerHead"><span id="posTag">P1</span><span class="towerSub">LIVE TIMING</span></div><div id="raceRows"></div></div>
+</div>
+<div id="hudRight">
+  <div id="lapPanel" class="panel">
+    <div class="sysTitle"><span>LAP DETAIL</span><span id="lapNum">LAP 1 / 3</span></div>
+    <div id="curTime">0:00.000</div>
+    <div id="sectorStrips"><div id="sbS1">S1</div><div id="sbS2">S2</div><div id="sbS3">S3</div></div>
+    <div class="trow"><span class="lab">LAST</span><span id="lastTime">—</span></div>
+    <div class="trow"><span class="lab">BEST</span><span id="bestTime">—</span></div>
+    <div class="trow"><span class="lab">DELTA</span><span id="deltaTime">—</span></div>
+  </div>
+  <div id="carPanel" class="panel">
+    <div class="sysTitle">HANDLING &amp; RACE SYSTEMS</div>
+    <div class="aidrow"><span>SMART STEER</span><span id="smartAid">ON</span></div>
+    <div class="aidrow"><span>TRACTION</span><span id="tcAid">READY</span></div>
+    <div class="aidrow"><span>ABS / BRAKE</span><span id="absAid">READY</span></div>
+    <div class="aidrow"><span>DAMAGE</span><span id="damageTxt">0%</span></div>
+    <div id="damageBar"><div id="damageFill"></div></div>
+    <div class="sysSep"></div>
+    <div class="sysrow"><span>ERS / OVERTAKE</span><span id="ersTxt">62%</span></div>
+    <div class="sysbar"><div id="ersFill" class="sysfill ers" style="width:62%"></div></div>
+    <div class="sysrow"><span>TYRE TEMP</span><span id="tyreTempTxt">82°C</span></div>
+    <div class="sysrow"><span>TYRE WEAR</span><span id="tyreWearTxt">0%</span></div>
+    <div class="sysrow"><span>GRIP</span><span id="gripTxt">100%</span></div>
+  </div>
+  <div id="stratPanel" class="panel">
+    <div class="sysTitle">TYRE STRATEGY</div>
+    <div class="sysrow"><span>FITTED</span><span id="tyreCompound">MEDIUM</span></div>
+    <div class="sysrow"><span>STOPS</span><span id="pitCount">0</span></div>
+    <div id="pitStatus">P TO BOX</div>
+  </div>
+</div>
+<div id="hudBotLeft">
+  <div id="muteTag">SOUND ON [M]</div>
+  <div id="musicTag">MUSIC ON [N]</div>
+  <div id="netTag">ONLINE</div>
+  <div id="fpsTag">— FPS</div>
+  <div id="mapPanel" class="panel"><canvas id="minimap" width="136" height="148"></canvas></div>
+</div>
+<canvas id="speedo" width="260" height="260"></canvas>
+<!-- CAR SYSTEMS — brake bias and the ERS mode, docked in the band left of the dial.
+     SHUT by default: what stands there while it is closed is the two chips below, and B
+     opens the panel.  Behaviour and the deploy strip's bars are in src/hud/carSystems.js;
+     the bars are the only part of this the page does not ship, because there are 26 of
+     them and the count belongs to that file. -->
+<div id="carSysDock">
+  <span class="dockChip"><s>BIAS</s><b id="biasChip">57</b><s>F</s></span>
+  <span class="dockChip"><s>ERS</s><b id="ersChip">BAL</b></span>
+</div>
+<div id="carSysPanel">
+  <div class="wHead"><span>CAR SYSTEMS</span><span>B &middot; CLOSE</span></div>
+  <div class="secHead"><span>BRAKE BIAS</span><b>[ / ]</b></div>
+  <div class="beamTop">
+    <span class="f"><u>FRONT</u><b id="biasFront">57</b></span>
+    <span class="r"><b id="biasRear">43</b><u>REAR</u></span>
+  </div>
+  <div class="beam">
+    <div class="fill" id="biasFill"></div>
+    <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+    <div class="knob" id="biasKnob"></div><div class="home" id="biasHome"></div>
+  </div>
+  <div class="beamScale"><span>52 &#9664; MORE REAR</span><span>DEFAULT</span><span>MORE FRONT &#9654; 62</span></div>
+  <div class="wSep"></div>
+  <div class="secHead"><span>ERS MODE</span><b>B</b></div>
+  <div class="rotary">
+    <div class="trk"></div><div class="lit" id="ersLit"></div>
+    <div class="st" style="left:8%"></div><div class="st" style="left:50%"></div><div class="st" style="left:92%"></div>
+    <u style="left:8%">RECOVERY</u><u style="left:50%">BALANCED</u><u style="left:92%">ATTACK</u>
+  </div>
+  <div class="planHead"><span>DEPLOY PLAN &middot; THIS LAP</span><b id="ersStore">STORE 0%</b></div>
+  <div class="plan" id="deployPlan"><i id="planHere"></i></div>
+  <div class="planKey"><span class="k1">DEPLOY</span><span class="k2">HOLD</span><span class="k3">HARVEST</span></div>
+</div>
+<canvas id="dashCluster" width="1180" height="300"></canvas>
+<div id="sectorToast"></div>
+<div id="slipTag">SLIPSTREAM</div>
+<div id="brakeTag">BRAKE</div>
+<div id="cameraTag">COCKPIT CAM</div>
+<div id="engineerMsg"></div>
+<div id="flashFx"></div>
+<div id="boostFlash"></div>
+<div id="finishFlash"></div>
+<div id="cinemaGrade"></div>
+<div id="visorMask"></div>
+<div id="cockpitShade"></div>
+<div id="msg"></div>
+<div id="subMsg"></div>
+<div id="hints"><b>W/↑</b> throttle&nbsp; <b>S/↓</b> brake&nbsp; <b>A·D/←→</b> steer&nbsp; <b>SHIFT</b> DRS&nbsp; <b>E</b> overtake&nbsp; <b>SPACE</b> handbrake&nbsp; <b>C</b> cameras&nbsp; <b>Q·E</b> look (chase cam)&nbsp; <b>T</b> assists&nbsp; <b>L</b> line&nbsp; <b>G</b> ghost&nbsp; <b>F</b> fps/diag&nbsp; <b>P</b> pit&nbsp; <b>1·2·3</b> tyres&nbsp; <b>B</b> car systems&nbsp; <b>[·]</b> brake bias&nbsp; <b>M</b> mute&nbsp; <b>N</b> music&nbsp; <b>R</b> restart</div>
+<div id="tunnelShade"></div>
+<div id="ultraTag">ULTRA LITE VISUAL MODE</div>
+<!-- Replay reel overlay.  The race HUD is hidden while this is up (hud/update.js), so this
+     is the ONLY readout during a highlight — what the clip is, where it sits in the reel,
+     and the two keys off it. -->
+<div id="replayBar">
+  <div id="replayTag">REPLAY</div>
+  <div id="replayTitle">OVERTAKE — LAP 2</div>
+  <div id="replayDots"></div>
+  <div id="replayHint">SPACE SKIP · C CAMERA · H HUD · ESC EXIT</div>
+</div>
+<!-- Same slanted list as the start menu, and driven by the same keys — the rows are plain
+     .navItem markup rather than React because src/menu/ only renders while the menu is up,
+     and this is the one list that exists mid-race. -->
+<div id="pauseScreen">
+  <div id="pauseTitle">PAUSED</div>
+  <nav id="pauseNav">
+    <button class="navItem" id="pauseResumeBtn"><span>RESUME</span>
+      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z"/></svg></button>
+    <button class="navItem" id="pauseRestartBtn"><span>RESTART RACE</span>
+      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.6"/><path d="M2 1.8v3h3"/></svg></button>
+    <button class="navItem danger" id="pauseLeaveBtn"><span>LEAVE RACE</span>
+      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 13.5h-4v-11h4"/><path d="M13.5 8h-7M9 5.5 6.5 8 9 10.5"/></svg></button>
+  </nav>
+  <div class="pauseHint">W/S OR ARROWS TO MOVE · ENTER TO SELECT · ESC TO RESUME</div>
+</div>
+<div id="endScreen">
+  <h1>RACE COMPLETE</h1>
+  <div id="endMedal"></div>
+  <div class="stat" id="endTotal"></div>
+  <div class="stat" id="endBest"></div>
+  <div class="stat" id="endPos"></div>
+  <div id="endStats">
+    <span>FASTEST SECTOR<b id="endSector">—</b></span>
+    <span>LOCK-UPS<b id="endLockups">0</b></span>
+    <span>WALL HITS<b id="endWallHits">0</b></span>
+    <span>CAR CONTACTS<b id="endContacts">0</b></span>
+    <span>TYRE WEAR<b id="endWear">0%</b></span>
+    <span>MEDAL TARGET<b id="endTarget">—</b></span>
+  </div>
+  <div id="shareCard">
+    <pre id="shareText"></pre>
+    <div id="shareSub"></div>
+    <div id="shareBtns">
+      <button class="bigBtn" id="shareCopyBtn">COPY SHARE CARD</button>
+      <button class="bigBtn" id="shareGhostBtn">COPY “BEAT MY LAP” LINK</button>
+    </div>
+  </div>
+  <!-- The way off this screen.  BACK TO LOBBY is always the first row: "lobby" is wherever
+       START RACE was pressed — the room online, the daily / career / quick panel offline —
+       and loop/keys.js returnToLobby() picks which.  RESTART RACE is offline only: in a
+       room, going again is the room's decision and restarting alone would strand everyone
+       else (sim/results.js hides it).  REPLAY HIGHLIGHTS and SAVE REPLAY are up whenever the
+       race left enough recording to cut — the file goes back in through SETTINGS. -->
+  <div id="endBtns">
+    <!-- The label is wrapped so it can be counter-skewed out of the row's shear, the same
+         way .navItem>span is on the menu. -->
+    <button class="bigBtn" id="endBackBtn"><span>BACK TO LOBBY</span></button>
+    <button class="bigBtn" id="endRestartBtn"><span>RESTART RACE</span></button>
+    <button class="bigBtn" id="endReplayBtn"><span>REPLAY HIGHLIGHTS</span></button>
+    <button class="bigBtn" id="endSaveBtn"><span>SAVE REPLAY</span></button>
+  </div>
+  <div class="restart">PRESS <b style="color:var(--acc-hi)">R</b> TO RESTART</div>
+</div>
+
+</body>
+</html>

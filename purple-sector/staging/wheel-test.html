@@ -1,0 +1,267 @@
+<!doctype html>
+<!--
+  WHEEL AND PEDAL CALIBRATION.
+
+  IT LIVES IN public/ AND NOT IN tools/, for two reasons that are both about where it has to
+  be rather than what it is. It writes localStorage['purplesector.wheelMap'], and the game
+  reads it — so the two have to be the SAME ORIGIN or the driver calibrates into a void. And
+  tools/ is not part of a build, so on any deployed copy of the game the rig could be set up on
+  a dev server and nowhere else. public/ is copied verbatim into dist/, so this is at
+  /wheel-test.html in development and on every deployment alike.
+
+  It is dependency-free on purpose: no imports, no bundler, nothing from src/. It talks to the
+  Gamepad API and to localStorage, and that is the whole of it — so it still works when the
+  game itself does not, which is exactly the situation someone opens it in.
+-->
+<meta charset="utf-8">
+<title>wheel &amp; pedal calibration</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0f11; color: #e6edf3;
+         font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 20px 24px; }
+  h1 { font: 600 15px/1.3 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+       color: #6fe3d4; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: #8b9aa7; font-family: system-ui, sans-serif; }
+  .dev { border: 1px solid #1e2a33; border-radius: 6px; padding: 14px 16px; margin: 0 0 16px;
+         background: #0f151a; }
+  .dev h2 { font: 600 13px/1.4 system-ui, sans-serif; margin: 0 0 2px; color: #e6edf3; }
+  .dev .meta { color: #8b9aa7; margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 92px 1fr 74px; gap: 10px; align-items: center;
+         margin: 3px 0; }
+  .row .name { color: #8b9aa7; }
+  .row .name.live { color: #6fe3d4; font-weight: 700; }
+  .bar { position: relative; height: 12px; background: #16202a; border-radius: 2px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; bottom: 0; background: #2f7f74; }
+  .bar i.live { background: #6fe3d4; }
+  .bar u { position: absolute; top: 0; bottom: 0; width: 1px; background: #3c4c58; left: 50%; }
+  .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .btns span { min-width: 26px; text-align: center; padding: 3px 5px; border-radius: 3px;
+               background: #16202a; color: #6b7a87; }
+  .btns span.on { background: #6fe3d4; color: #06222a; font-weight: 700; }
+  .note { color: #c8a86b; margin: 10px 0 0; font-family: system-ui, sans-serif; }
+  button { font: 600 13px system-ui, sans-serif; background: #6fe3d4; color: #06222a; border: 0;
+           padding: 9px 16px; border-radius: 5px; cursor: pointer; margin: 6px 8px 0 0; }
+  button.ghost { background: #1e2a33; color: #e6edf3; }
+  textarea { width: 100%; height: 190px; margin-top: 12px; background: #0f151a; color: #9fb3c4;
+             border: 1px solid #1e2a33; border-radius: 5px; padding: 10px; font: 11px/1.5 ui-monospace, monospace; }
+  .empty { color: #8b9aa7; font-family: system-ui, sans-serif; }
+</style>
+
+<h1>Wheel &amp; pedal calibration</h1>
+<p class="sub">Plug the rig in, then <b>turn the wheel or press a pedal</b> — browsers hide gamepads until they
+see input. Run the steps below and the game learns your layout; it is saved for this browser and
+the game picks it up on the next reload. <b>Serve this page from the same address as the game</b>
+(the dev server does), or the game will not see what you saved.</p>
+
+<div class="dev" id="cal">
+  <h2>Calibration</h2>
+  <div class="meta">Each step waits for the biggest movement it sees, so hold the input at its
+    extreme for a moment. Skip anything you do not have.</div>
+  <div id="steps"></div>
+  <button id="start">Start calibration</button>
+  <button id="skip" class="ghost">Skip this step</button>
+  <button id="save" class="ghost">Save to the game</button>
+  <button id="wipe" class="ghost">Clear saved</button>
+  <div class="row" style="margin-top:12px"><span class="name">rotation</span>
+    <input id="rot" type="number" value="900" min="90" max="1440" step="10"
+           style="background:#0f151a;color:#e6edf3;border:1px solid #1e2a33;border-radius:4px;padding:5px 8px">
+    <span class="val">deg</span></div>
+  <div class="row"><span class="name">car lock</span>
+    <input id="lock" type="number" value="360" min="90" max="1440" step="10"
+           style="background:#0f151a;color:#e6edf3;border:1px solid #1e2a33;border-radius:4px;padding:5px 8px">
+    <span class="val">deg</span></div>
+  <p class="note" id="calnote">Set rotation to whatever Moza Pit House is configured to. The car
+    reaches full lock over the middle "car lock" degrees of that, so a 900-degree base on a
+    360-degree car uses the middle 40% of its travel.</p>
+</div>
+
+<div id="devs"><p class="empty">No device seen yet. Turn the wheel or press a pedal.</p></div>
+
+<button id="copy">Copy report</button>
+<button id="reset" class="ghost">Reset the movement log</button>
+<textarea id="out" readonly placeholder="The report appears here too, in case the copy button is blocked."></textarea>
+
+<script>
+// Deliberately dependency-free and module-free so it runs from the dev server, from a built
+// site, or from any static server. The Gamepad API needs a secure context, so localhost or
+// https — opening the file straight off disk may report nothing.
+const seen = new Map();      // index -> { rest:[], min:[], max:[], moved:Set, pressed:Set }
+const devsEl = document.getElementById('devs');
+const outEl = document.getElementById('out');
+
+function pads() {
+  const g = navigator.getGamepads ? navigator.getGamepads() : [];
+  return Array.prototype.slice.call(g).filter(Boolean);
+}
+
+function track(gp) {
+  let s = seen.get(gp.index);
+  if (!s) {
+    s = { id: gp.id, mapping: gp.mapping, axes: gp.axes.length, buttons: gp.buttons.length,
+          rest: gp.axes.slice(), min: gp.axes.slice(), max: gp.axes.slice(),
+          moved: new Set(), pressed: new Set() };
+    seen.set(gp.index, s);
+  }
+  gp.axes.forEach((v, i) => {
+    if (v < s.min[i]) s.min[i] = v;
+    if (v > s.max[i]) s.max[i] = v;
+    if (Math.abs(v - s.rest[i]) > 0.08) s.moved.add(i);
+  });
+  gp.buttons.forEach((b, i) => { if (b.pressed || b.value > 0.15) s.pressed.add(i); });
+  return s;
+}
+
+function render() {
+  const list = pads();
+  if (!list.length) {
+    devsEl.innerHTML = '<p class="empty">No device seen yet. Turn the wheel or press a pedal.</p>';
+    requestAnimationFrame(render); return;
+  }
+  let html = '';
+  for (const gp of list) {
+    const s = track(gp);
+    html += '<div class="dev"><h2>' + esc(gp.id) + '</h2>' +
+      '<div class="meta">index ' + gp.index + ' &middot; mapping "' + (gp.mapping || 'none') +
+      '" &middot; ' + gp.axes.length + ' axes &middot; ' + gp.buttons.length + ' buttons</div>';
+    gp.axes.forEach((v, i) => {
+      const live = s.moved.has(i);
+      const pct = (v + 1) / 2 * 100;
+      html += '<div class="row"><span class="name' + (live ? ' live' : '') + '">axis ' + i + '</span>' +
+        '<span class="bar"><u></u><i class="' + (live ? 'live' : '') + '" style="left:' +
+        Math.min(50, pct) + '%;width:' + Math.abs(pct - 50) + '%"></i></span>' +
+        '<span class="val">' + v.toFixed(3) + '</span></div>';
+    });
+    html += '<div class="btns">';
+    gp.buttons.forEach((b, i) => {
+      const on = b.pressed || b.value > 0.15;
+      html += '<span class="' + (on ? 'on' : '') + '">' + i + (b.value > 0.02 && b.value < 0.98 ? ':' + b.value.toFixed(2) : '') + '</span>';
+    });
+    html += '</div>';
+    const range = gp.axes.map((_, i) => (s.max[i] - s.min[i]) > 0.3 ? i : null).filter(x => x !== null);
+    html += '<p class="note">moved so far: axes [' + [...s.moved].join(', ') + ']' +
+            ' &middot; buttons [' + [...s.pressed].join(', ') + ']' +
+            ' &middot; axes with real travel: [' + range.join(', ') + ']</p></div>';
+  }
+  devsEl.innerHTML = html;
+  tickCal();
+  drawSteps();
+  outEl.value = report();
+  requestAnimationFrame(render);
+}
+
+function report() {
+  const o = { when: new Date().toISOString(), userAgent: navigator.userAgent, devices: [] };
+  for (const gp of pads()) {
+    const s = seen.get(gp.index) || {};
+    o.devices.push({
+      index: gp.index, id: gp.id, mapping: gp.mapping,
+      axisCount: gp.axes.length, buttonCount: gp.buttons.length,
+      axesNow: gp.axes.map(v => +v.toFixed(3)),
+      axisRestAtFirstPoll: (s.rest || []).map(v => +v.toFixed(3)),
+      axisMin: (s.min || []).map(v => +v.toFixed(3)),
+      axisMax: (s.max || []).map(v => +v.toFixed(3)),
+      axesThatMoved: [...(s.moved || [])],
+      buttonsPressed: [...(s.pressed || [])]
+    });
+  }
+  return JSON.stringify(o, null, 1);
+}
+
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c])); }
+
+
+// ---- guided calibration ---------------------------------------------------------------
+const KEY = 'purplesector.wheelMap';
+const STEPS = [
+  { k: 'steerL',    label: 'Turn the wheel FULLY LEFT and hold',   kind: 'axis' },
+  { k: 'steerR',    label: 'Turn the wheel FULLY RIGHT and hold',  kind: 'axis' },
+  { k: 'throttle',  label: 'Press the THROTTLE fully and hold',    kind: 'axis' },
+  { k: 'brake',     label: 'Press the BRAKE fully and hold',       kind: 'axis' },
+  { k: 'clutch',    label: 'Press the CLUTCH fully (or skip)',     kind: 'axis' },
+  { k: 'shiftUp',   label: 'Pull the UPSHIFT paddle',              kind: 'button' },
+  { k: 'shiftDown', label: 'Pull the DOWNSHIFT paddle',            kind: 'button' }
+];
+let stepI = -1, base = null, got = {};
+const stepsEl = document.getElementById('steps'), noteEl = document.getElementById('calnote');
+
+function snapshot() {
+  const o = {};
+  for (const gp of pads()) o[gp.id] = { axes: gp.axes.slice(), buttons: gp.buttons.map(b => b.value || (b.pressed?1:0)) };
+  return o;
+}
+function biggestAxisMove() {
+  let best = null, bd = 0.18;
+  for (const gp of pads()) {
+    const b0 = base[gp.id]; if (!b0) continue;
+    gp.axes.forEach((v, i) => {
+      const d = Math.abs(v - b0.axes[i]);
+      if (d > bd) { bd = d; best = { device: gp.id, axis: i, from: b0.axes[i], to: v }; }
+    });
+  }
+  return best;
+}
+function anyButton() {
+  for (const gp of pads()) {
+    const b0 = base[gp.id]; if (!b0) continue;
+    for (let i = 0; i < gp.buttons.length; i++) {
+      const v = gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0);
+      if (v > 0.5 && (b0.buttons[i] || 0) < 0.5) return { device: gp.id, button: i };
+    }
+  }
+  return null;
+}
+function drawSteps() {
+  stepsEl.innerHTML = STEPS.map((s, i) => {
+    const done = got[s.k];
+    const cls = i === stepI ? 'live' : '';
+    const what = done ? (done.axis != null ? ('axis ' + done.axis + ' on ' + done.device.slice(0, 26))
+                                           : ('button ' + done.button + ' on ' + done.device.slice(0, 26)))
+                      : (i === stepI ? 'waiting...' : '');
+    return '<div class="row"><span class="name ' + cls + '">' + (done ? '\u2713' : (i === stepI ? '\u2192' : '\u00b7')) +
+      '</span><span>' + s.label + '</span><span class="val" style="text-align:left;width:auto">' + what + '</span></div>';
+  }).join('');
+}
+function nextStep() {
+  stepI++;
+  if (stepI >= STEPS.length) { stepI = -1; noteEl.textContent = 'All steps done. Press Save to the game.'; drawSteps(); return; }
+  base = snapshot();
+  noteEl.textContent = STEPS[stepI].label + '.';
+  drawSteps();
+}
+function tickCal() {
+  if (stepI < 0 || stepI >= STEPS.length) return;
+  const st = STEPS[stepI];
+  const hit = st.kind === 'axis' ? biggestAxisMove() : anyButton();
+  if (hit) { got[st.k] = hit; setTimeout(nextStep, 350); }
+}
+drawSteps();   // show the list before anything is pressed, so the run is legible
+document.getElementById('start').onclick = () => { got = {}; stepI = -1; nextStep(); };
+document.getElementById('skip').onclick = () => { if (stepI >= 0) nextStep(); };
+document.getElementById('wipe').onclick = () => { localStorage.removeItem(KEY); noteEl.textContent = 'Saved map cleared.'; };
+document.getElementById('save').onclick = () => {
+  const m = { version: 1, rotationDeg: +document.getElementById('rot').value || 900,
+              lockDeg: +document.getElementById('lock').value || 360, gamma: 1.0, deadzone: 0.005,
+              steer: null, throttle: null, brake: null, clutch: null, shiftUp: null, shiftDown: null };
+  if (got.steerL && got.steerR && got.steerL.axis === got.steerR.axis) {
+    m.steer = { device: got.steerL.device, axis: got.steerL.axis, left: got.steerL.to, right: got.steerR.to };
+  }
+  for (const k of ['throttle', 'brake', 'clutch']) {
+    if (got[k]) m[k] = { device: got[k].device, axis: got[k].axis, rest: got[k].from, full: got[k].to };
+  }
+  for (const k of ['shiftUp', 'shiftDown']) if (got[k]) m[k] = got[k];
+  if (!m.steer && !m.throttle) { noteEl.textContent = 'Nothing to save — run the steps first.'; return; }
+  localStorage.setItem(KEY, JSON.stringify(m));
+  noteEl.textContent = 'Saved. Reload the game and the wheel takes over.';
+  outEl.value = JSON.stringify(m, null, 1) + '\n\n' + report();
+};
+
+document.getElementById('copy').onclick = async () => {
+  const t = report();
+  try { await navigator.clipboard.writeText(t); alert('Report copied. Paste it back to me.'); }
+  catch (e) { outEl.select(); alert('Clipboard blocked — the text is selected below, copy it by hand.'); }
+};
+document.getElementById('reset').onclick = () => { seen.clear(); };
+addEventListener('gamepadconnected', () => {});
+render();
+</script>
