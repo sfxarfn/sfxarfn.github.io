@@ -3545,9 +3545,9 @@ void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz;`+(Ft?" vSh
       vec2 uv = at * 0.5 + 0.5;
       vec4 here = texture2D( seen, uv );
       vec3 ray = vec3( at * lens, -1.0 );
-      float down = - dot( ray, up ), away = ${R1e.toFixed(1)} / max( abs( ray.x ), 0.001 );
-      if ( down > 0.0 ) away = min( away, eye / down );
-      else away *= 1.0 + 1.6 * smoothstep( 2.5, 6.0, eye - away * down );      // over the top of the fence: houses, trees and stands, set back from it
+      float down = - dot( ray, up ), away = ${R1e.toFixed(1)} / max( abs( ray.x ), 0.001 ); bool road = down * away > eye;
+      if ( road ) away = eye / down;
+      else if ( down <= 0.0 ) away *= 1.0 + 1.6 * smoothstep( 2.5, 6.0, eye - away * down );      // over the top of the fence: houses, trees and stands, set back from it
       vec3 p = ray * clamp( away, 2.2, 500.0 ), a = p + move * 0.5, b = p - move * 0.5;
       vec2 went = ( a.xy / - a.z - b.xy / - b.z ) / lens * 0.5;
       float far = length( went * size );
@@ -3555,7 +3555,7 @@ void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz;`+(Ft?" vSh
         went *= min( 1.0, size.x * 0.05 / far );
         float grain = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) );
         vec4 sum = vec4( here.rgb, 1.0 ) * 0.01;
-        int taps = far > size.x * 0.018 ? ${ET*2} : ${ET};      // a crowd in a long smear turns to dots with fewer
+        int taps = ! road && far > size.x * 0.018 ? ${ET*2} : ${ET};      // a crowd in a long smear turns to dots with fewer; tarmac does not
         for ( int k = 0; k < taps; k ++ ) {
           vec4 s = texture2D( seen, uv + went * ( ( float( k ) + grain ) / float( taps ) - 0.5 ) );
           sum += vec4( s.rgb, 1.0 ) * step( 0.9, s.a );      // nothing of a car is dragged out into the road
