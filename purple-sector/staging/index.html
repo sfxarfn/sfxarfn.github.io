@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
-  <script type="module" crossorigin src="./assets/index-Bd3rSDF8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CZ04O4qG.css">
+  <script type="module" crossorigin src="./assets/index-DTtpwc4U.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXEmWPSP.css">
 </head>
 <body>
 <!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
@@ -127,58 +127,55 @@
 </div>
 <!-- The sweep before a race and the slow-down after it (loop/moments.js). -->
 <div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><i id="momentHint"></i></div>
-<!-- Same slanted list as the start menu, and driven by the same keys — the rows are plain
-     .navItem markup rather than React because src/menu/ only renders while the menu is up,
-     and this is the one list that exists mid-race. -->
+<!-- The start menu's list again, and driven by the same keys — the rows are plain .navItem
+     markup rather than React because src/menu/ only renders while the menu is up, and these two
+     lists exist when it is not. What the screens say is ui/raceScreens.js. -->
 <div id="pauseScreen">
-  <div id="pauseTitle">PAUSED</div>
+  <div id="pauseTitle">Paused</div>
   <nav id="pauseNav">
-    <button class="navItem" id="pauseResumeBtn"><span>RESUME</span>
-      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z"/></svg></button>
-    <button class="navItem" id="pauseRestartBtn"><span>RESTART RACE</span>
-      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.6"/><path d="M2 1.8v3h3"/></svg></button>
-    <button class="navItem danger" id="pauseLeaveBtn"><span>LEAVE RACE</span>
-      <svg class="navIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 13.5h-4v-11h4"/><path d="M13.5 8h-7M9 5.5 6.5 8 9 10.5"/></svg></button>
+    <button class="navItem" id="pauseResumeBtn"><span>Resume</span></button>
+    <button class="navItem" id="pauseRestartBtn"><span>Restart Race</span></button>
+    <button class="navItem danger" id="pauseLeaveBtn"><span>Leave Race</span></button>
   </nav>
-  <div class="pauseHint">W/S OR ARROWS TO MOVE · ENTER TO SELECT · ESC TO RESUME</div>
+  <div class="cornerInfo">
+    <div class="ciHead" id="pauseHead"></div>
+    <h2 id="pauseBig"></h2>
+    <dl id="pauseFacts"></dl>
+  </div>
+  <div class="screenHint">Arrows to move, Enter to select, Esc to resume</div>
 </div>
 <div id="endScreen">
-  <h1>RACE COMPLETE</h1>
-  <div id="endMedal"></div>
-  <div class="stat" id="endTotal"></div>
-  <div class="stat" id="endBest"></div>
-  <div class="stat" id="endPos"></div>
-  <div id="endStats">
-    <span>FASTEST SECTOR<b id="endSector">—</b></span>
-    <span>LOCK-UPS<b id="endLockups">0</b></span>
-    <span>WALL HITS<b id="endWallHits">0</b></span>
-    <span>CAR CONTACTS<b id="endContacts">0</b></span>
-    <span>TYRE WEAR<b id="endWear">0%</b></span>
-    <span>MEDAL TARGET<b id="endTarget">—</b></span>
+  <div id="endMain">
+    <div id="endHead"></div>
+    <h1 id="endBig"></h1>
+    <dl id="endFacts"></dl>
+    <!-- The way off this screen.  Back to Lobby is always the first row: "lobby" is wherever
+         Start Race was pressed — the room online, the daily / career / quick panel offline —
+         and loop/keys.js returnToLobby() picks which.  Restart Race is offline only: in a
+         room, going again is the room's decision and restarting alone would strand everyone
+         else (sim/results.js hides it).  The two replay rows are up whenever the race left
+         enough recording to cut — the file goes back in through Settings. -->
+    <nav id="endBtns">
+      <button class="navItem" id="endBackBtn"><span>Back to Lobby</span></button>
+      <button class="navItem" id="endRestartBtn"><span>Restart Race</span></button>
+      <button class="navItem" id="endReplayBtn"><span>Watch Highlights</span></button>
+      <button class="navItem" id="endSaveBtn"><span>Save Replay</span></button>
+    </nav>
   </div>
-  <div id="shareCard">
-    <pre id="shareText"></pre>
-    <div id="shareSub"></div>
-    <div id="shareBtns">
-      <button class="bigBtn" id="shareCopyBtn">COPY SHARE CARD</button>
-      <button class="bigBtn" id="shareGhostBtn">COPY “BEAT MY LAP” LINK</button>
+  <div id="endSide">
+    <div id="endOrderHead"></div>
+    <div id="endOrder"></div>
+    <div id="shareCard">
+      <pre id="shareText"></pre>
+      <div id="shareSub"></div>
+      <div id="shareBtns">
+        <button class="bigBtn" id="shareCopyBtn">Copy result</button>
+        <button class="bigBtn" id="shareGhostBtn">Copy “beat my lap” link</button>
+      </div>
     </div>
   </div>
-  <!-- The way off this screen.  BACK TO LOBBY is always the first row: "lobby" is wherever
-       START RACE was pressed — the room online, the daily / career / quick panel offline —
-       and loop/keys.js returnToLobby() picks which.  RESTART RACE is offline only: in a
-       room, going again is the room's decision and restarting alone would strand everyone
-       else (sim/results.js hides it).  REPLAY HIGHLIGHTS and SAVE REPLAY are up whenever the
-       race left enough recording to cut — the file goes back in through SETTINGS. -->
-  <div id="endBtns">
-    <!-- The label is wrapped so it can be counter-skewed out of the row's shear, the same
-         way .navItem>span is on the menu. -->
-    <button class="bigBtn" id="endBackBtn"><span>BACK TO LOBBY</span></button>
-    <button class="bigBtn" id="endRestartBtn"><span>RESTART RACE</span></button>
-    <button class="bigBtn" id="endReplayBtn"><span>REPLAY HIGHLIGHTS</span></button>
-    <button class="bigBtn" id="endSaveBtn"><span>SAVE REPLAY</span></button>
-  </div>
-  <div class="restart">PRESS <b style="color:var(--acc-hi)">R</b> TO RESTART</div>
+  <dl id="endStats"></dl>
+  <div class="screenHint" id="endHint"></div>
 </div>
 
 </body>
