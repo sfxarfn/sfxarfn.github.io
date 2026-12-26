@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
-  <script type="module" crossorigin src="./assets/index-GbP2-UvL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DoQgMVm0.css">
-  <link rel="modulepreload" crossorigin href="./assets/main-CmFi6gRH.js">
-  <link rel="modulepreload" crossorigin href="./assets/index-GbP2-UvL.js">
+  <script type="module" crossorigin src="./assets/index-Dt7n9MfK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CvBIiFfj.css">
+  <link rel="modulepreload" crossorigin href="./assets/main-Bz93_K1K.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-Dt7n9MfK.js">
 </head>
 <body>
 <!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
@@ -100,7 +100,7 @@
   <div id="replayHint">SPACE SKIP · C CAMERA · H HUD · ESC EXIT</div>
 </div>
 <!-- The sweep before a race and the slow-down after it (loop/moments.js). -->
-<div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><i id="momentHint"></i>
+<div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><p class="prompts" id="momentHint"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span><span id="momentWord"></span></span></p>
 <div id="gridCard"><b id="gridPos"></b><p id="gridName"></p><em id="gridFrom"></em></div></div>
 <!-- The start menu's list again, and driven by the same keys — the rows are plain .navItem
      markup rather than React because src/menu/ only renders while the menu is up, and these two
@@ -117,9 +117,10 @@
     <h2 id="pauseBig"></h2>
     <dl id="pauseFacts"></dl>
   </div>
-  <div class="screenHint">Arrows to move, Enter to select, Esc to resume</div>
+  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Resume</span></p>
 </div>
 <div id="endScreen">
+  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span class="forKeys" id="endRestartKey"><span class="keys" aria-hidden="true"><kbd class="key">R</kbd></span>Restart</span></p>
   <div id="endMain">
     <div id="endHead"></div>
     <h1 id="endBig"></h1>
@@ -150,7 +151,6 @@
     </div>
   </div>
   <dl id="endStats"></dl>
-  <div class="screenHint" id="endHint"></div>
 </div>
 
 </body>

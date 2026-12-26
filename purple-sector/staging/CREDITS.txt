@@ -23,6 +23,25 @@ Every car body, and the steering wheel, is a third-party model used under a Crea
     https://sketchfab.com/3d-models/formula-e-gen2-spark-srt05e-142db33715cd4cc394e603f146243d1a
     changed: recoloured to match the author's own render; livery sheets enlarged and sharpened
 
+  Formula E GEN3 EVO, and its Jaguar, Nissan, Porsche and Andretti versions
+    by bluspycrab  https://sketchfab.com/bluspycrab
+    https://sketchfab.com/3d-models/formula-e-gen3-evo-eed1e4bd65be459597e8d1db4c211a65
+    https://sketchfab.com/3d-models/formula-e-gen3-evo-jaguar-tcs-racing-23ca0763bfb4407784e69445b9717a41
+    https://sketchfab.com/3d-models/formula-e-gen3-evo-nissan-formula-e-team-48b584b119274a64bd83fa2555a8f049
+    https://sketchfab.com/3d-models/fla-e-gen3-evo-tag-heuer-porsche-formula-e-team-84f6694104df4bbdb4c27ebf88ed3636
+    https://sketchfab.com/3d-models/formula-e-gen3-evo-andretti-formula-e-148a4508ff1e4c40a9237fb1e4b0229f
+    changed: one body for all five, parts joined, smaller pictures, mirror glass added, coloured tyre bands removed, floor raised to clear the road
+
+  2023 formula e gen3 championship car
+    by amogusstrikesback2  https://sketchfab.com/amogusstrikesback2
+    https://sketchfab.com/3d-models/2023-formula-e-gen3-championship-car-dc6bcc98e8f64ab09e14d679b01fae82
+    changed: parts joined, smaller pictures, damage parts removed, body lowered, wheels from the Gen3 Evo model by bluspycrab
+
+  Gen4 Formula E
+    by typh12  https://sketchfab.com/LMP12
+    https://sketchfab.com/3d-models/gen4-formula-e-57f641844f0c46fdbf25c55ef157a8cf
+    changed: fewer triangles and materials, hidden parts and coloured tyre bands removed, wheels set upright
+
   McLaren Formula 1 Steering Wheel (the wheel in every cockpit)
     by dhimasdc9  https://sketchfab.com/dhimasdc9
     https://sketchfab.com/3d-models/mclaren-formula-1-steering-wheel-4dc0ce4effbe43d0a027aa072b437818
@@ -141,4 +160,4 @@ Every car body, and the steering wheel, is a third-party model used under a Crea
     changed: livery sheets enlarged and sharpened, small sponsor names on the halo redrawn
 
 The CC-BY-NC-SA models (OUTPISTON) carry NonCommercial and ShareAlike terms.
-Purple Sector is a non-commercial project. Each entry says what was changed.
+Purple Sector is a non-commercial project. Model files are unmodified unless an entry says otherwise.
