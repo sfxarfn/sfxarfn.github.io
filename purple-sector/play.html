@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PURPLE SECTOR — Formula Racing</title>
+<meta name="theme-color" content="#00A19B">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#03080a}
+iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<!-- The page around the game. A circuit, a car or a graphics tier reloads the game, and a browser forgets the gamepad and
+     leaves full screen when a page reloads: this one does not. src/util/outer.js is the game's side of it. -->
+<iframe id="game" title="Purple Sector" allow="autoplay; fullscreen; gamepad; clipboard-write; keyboard-lock"></iframe>
+<script>
+window.purpleSectorOuter = true;
+const game = document.getElementById('game');
+const focus = () => game.contentWindow.focus();
+game.addEventListener('load', focus);
+addEventListener('focus', focus);
+game.src = './' + location.search + location.hash;
+// The address follows the game's, so F5 opens the room, the season or the ghost that is being played.
+setInterval(() => {
+  const { href, search, hash } = game.contentWindow.location;
+  if (href !== 'about:blank' && search + hash !== location.search + location.hash) history.replaceState(null, '', location.pathname + search + hash);
+}, 1000);
+</script>
+</body>
+</html>
