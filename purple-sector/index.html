@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
-  <script type="module" crossorigin src="./assets/index-ByDtIN7y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BJQuNoFm.css">
-  <link rel="modulepreload" crossorigin href="./assets/main-C_Sc58O-.js">
-  <link rel="modulepreload" crossorigin href="./assets/index-ByDtIN7y.js">
+  <script type="module" crossorigin src="./assets/index-BFxeIs5A.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-9UNF8rjM.css">
+  <link rel="modulepreload" crossorigin href="./assets/main-CHgD6hNM.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-BFxeIs5A.js">
 </head>
 <body>
 <!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
@@ -92,12 +92,17 @@
 <div id="ultraTag">ULTRA LITE VISUAL MODE</div>
 <!-- Replay reel overlay.  The race HUD is hidden while this is up (hud/update.js), so this
      is the ONLY readout during a highlight — what the clip is, where it sits in the reel,
-     and the two keys off it. -->
+     and what to press. Exit is a button as well, because a mouse has no key to press. -->
 <div id="replayBar">
   <div id="replayTag">REPLAY</div>
   <div id="replayTitle">OVERTAKE — LAP 2</div>
   <div id="replayDots"></div>
-  <div id="replayHint">SPACE SKIP · C CAMERA · H HUD · ESC EXIT</div>
+  <p class="prompts" id="replayHint">
+    <span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Space</kbd><kbd class="key round forPad">A</kbd></span>Skip</span>
+    <span><span class="keys" aria-hidden="true"><kbd class="key forKeys">C</kbd><kbd class="key forPad" id="replayCamPad">Y</kbd></span>Camera</span>
+    <span class="forKeys"><span class="keys" aria-hidden="true"><kbd class="key">H</kbd></span>Race display</span>
+    <button id="replayExit" tabindex="-1"><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Exit</button>
+  </p>
 </div>
 <!-- The sweep before a race and the slow-down after it (loop/moments.js). -->
 <div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><p class="prompts" id="momentHint"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span><span id="momentWord"></span></span></p>
@@ -110,17 +115,21 @@
   <nav id="pauseNav">
     <button class="navItem" id="pauseResumeBtn"><span>Resume</span></button>
     <button class="navItem" id="pauseRestartBtn"><span>Restart Race</span></button>
-    <button class="navItem danger" id="pauseLeaveBtn"><span>Leave Race</span></button>
+    <div class="confirmRow" id="pauseLeaveRow">
+      <button class="navItem danger" id="pauseLeaveBtn"><span>Leave Race</span></button>
+      <div class="confirmOpts"><button class="navItem danger" id="pauseLeaveYes"><span>Leave</span><span class="keys" aria-hidden="true"><kbd class="key round forPad">A</kbd></span></button><button class="navItem" id="pauseLeaveNo"><span>Cancel</span><span class="keys" aria-hidden="true"><kbd class="key round forPad">B</kbd></span></button></div>
+    </div>
+    <p class="confirmCost" id="pauseCost" role="status"></p>
   </nav>
   <div class="cornerInfo">
     <div class="ciHead" id="pauseHead"></div>
     <h2 id="pauseBig"></h2>
     <dl id="pauseFacts"></dl>
   </div>
-  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Resume</span></p>
+  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span><span id="pauseBackWord">Resume</span></span></p>
 </div>
 <div id="endScreen">
-  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span class="forKeys" id="endRestartKey"><span class="keys" aria-hidden="true"><kbd class="key">R</kbd></span>Restart</span></p>
+  <p class="prompts"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys"><svg viewBox="0 0 16 16"><path d="M8 0l4 6H4zM8 16l4-6H4z"/></svg></kbd><kbd class="key bare forPad"><svg viewBox="0 0 16 16"><path d="M5.2 0h5.6v5.2H16v5.6h-5.2V16H5.2v-5.2H0V5.2h5.2z"/></svg></kbd></span>Move</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span>Select</span><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Back to Lobby</span></p>
   <div id="endMain">
     <div id="endHead"></div>
     <h1 id="endBig"></h1>
