@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
-  <script type="module" crossorigin src="./assets/index-CfL8bfVB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-kBJ3xYlE.css">
-  <link rel="modulepreload" crossorigin href="./assets/main-BZSGK_mQ.js">
-  <link rel="modulepreload" crossorigin href="./assets/index-CfL8bfVB.js">
+  <script type="module" crossorigin src="./assets/index-BeRlUNXC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-m5Gca0as.css">
+  <link rel="modulepreload" crossorigin href="./assets/main-sOmmPuqM.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-BeRlUNXC.js">
 </head>
 <body>
 <!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
@@ -24,7 +24,9 @@
 <div id="menuRoot"></div><!-- src/menu/ renders #startMenu here, before any module reads it -->
 <!-- The race screen: numbers straight on the picture along the top, dials along the bottom. -->
 <div id="hudLeft">
-  <div id="place"><b id="posTag">P1</b><span><i id="standing"></i><span id="lapNum">Lap 1 of 3</span></span><b id="penalty"></b></div>
+  <div id="place"><b id="posTag">P1</b><span><i id="standing"></i><span id="lapNum">Lap 1 of 3</span></span><b id="penalty"></b>
+  <!-- Notices: beside your place and never in the middle, where the road is. The first is the brake bias or the ERS mode while it is being set (hud/carSystems.js). -->
+  <div id="hudTop"><div id="carSet"><b id="carSetName">ERS</b><span id="biasFront">57% front</span><span id="biasScale" aria-hidden="true"><i id="biasHome"></i><i id="biasKnob"></i></span><span id="ersModes"><u>Recovery</u><u>Balanced</u><u>Attack</u></span><kbd id="carSetKeys">B</kbd></div><div id="cameraTag"></div><div id="subMsg"></div><div id="engineerMsg"></div></div></div>
   <!-- The two cars in front of you and the two behind, filled in hud/boards.js. Off in the clock modes (sim/reset.js). -->
   <div id="raceRows"></div>
   <!-- Up on the grid, gone at lights out (hud/update.js). Every key is in Settings, Controls. -->
@@ -42,6 +44,8 @@
 </div>
 <!-- What the engineer is saying: hud/radioCard.js. -->
 <div id="radioCard"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><p><em id="radioFrom"></em><span id="radioText"></span></p></div>
+<!-- What television would say: the fastest lap, a fight for the lead (hud/tvCaption.js). -->
+<div id="tvCaption"></div>
 <div id="hudCar">
   <div id="carWord"></div>
   <div id="stratPanel"><i id="tyreRing"></i><b id="tyreCompound">Medium</b><span id="pitCount">No stops</span><span id="pitStatus"></span></div>
@@ -56,8 +60,6 @@
 <canvas id="speedo" width="260" height="260"></canvas>
 <canvas id="dashCluster" width="1180" height="300"></canvas>
 <div id="brakeTag">BRAKE</div>
-<!-- Notices: over the sky, under the brake sign. The first is the brake bias or the ERS mode while it is being set (hud/carSystems.js). -->
-<div id="hudTop"><div id="carSet"><b id="carSetName">ERS</b><span id="biasFront">57% front</span><span id="biasScale" aria-hidden="true"><i id="biasHome"></i><i id="biasKnob"></i></span><span id="ersModes"><u>Recovery</u><u>Balanced</u><u>Attack</u></span><kbd id="carSetKeys">B</kbd></div><div id="cameraTag"></div><div id="subMsg"></div><div id="engineerMsg"></div></div>
 <div id="flashFx"></div>
 <div id="boostFlash"></div>
 <div id="finishFlash"></div>
@@ -73,8 +75,8 @@
      is the ONLY readout during a highlight — what the clip is, where it sits in the reel,
      and what to press. Exit is a button as well, because a mouse has no key to press. -->
 <div id="replayBar">
-  <div id="replayTag">REPLAY</div>
-  <div id="replayTitle">OVERTAKE — LAP 2</div>
+  <p id="replayTitle"></p>
+  <p id="replayTag"></p>
   <div id="replayDots"></div>
   <p class="prompts" id="replayHint">
     <span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Space</kbd><kbd class="key round forPad">A</kbd></span>Skip</span>
@@ -83,10 +85,16 @@
     <button id="replayExit" tabindex="-1"><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Exit</button>
   </p>
 </div>
+<!-- The page beside the picture, before a race and after the flag (hud/tvPage.js). -->
+<div id="tvPage">
+  <section class="forOpen"><h2 id="tvName"></h2><p id="tvWhere"></p><svg id="tvMap" aria-hidden="true"></svg><ul id="tvFacts"></ul></section>
+  <section class="forFlag"><b id="tvPos"></b><p id="tvWho"></p><em id="tvTime"></em><ol id="tvBoard"></ol></section>
+</div>
+<!-- Who is in the picture on the starting grid (hud/tvGrid.js). -->
+<div id="tvGrid"><h3></h3><b></b><p></p><div><em><img alt=""></em><span></span></div></div>
 <!-- The sweep before a race and the slow-down after it (loop/moments.js). -->
-<div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><p class="prompts" id="momentHint"><span><span class="keys" aria-hidden="true"><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span><span id="momentWord"></span></span></p>
-<p class="prompts" id="momentLoad"><span id="loadLine"></span><span id="loadPart"></span><i></i></p>
-<div class="gridCard"><b class="gridPos"></b><p class="gridName"></p><em class="gridFrom"></em></div><div class="gridCard"><b class="gridPos"></b><p class="gridName"></p><em class="gridFrom"></em></div></div>
+<div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><p class="prompts" id="momentHint"><span><span class="keys" aria-hidden="true"><svg class="holdRing"><rect/><rect id="skipRing" pathLength="1"/></svg><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span><span id="momentWord"></span></span></p>
+<p class="prompts" id="momentLoad"><span id="loadLine"></span><span id="loadPart"></span><i></i></p></div>
 <!-- The start menu's list again, and driven by the same keys — the rows are plain .navItem
      markup rather than React because src/menu/ only renders while the menu is up, and these two
      lists exist when it is not. What the screens say is ui/raceScreens.js. -->
