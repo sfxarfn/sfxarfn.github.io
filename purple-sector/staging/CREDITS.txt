@@ -159,5 +159,8 @@ Every car body, and the steering wheel, is a third-party model used under a Crea
     https://sketchfab.com/3d-models/2020-f1-whilliams-fw43-04f2a8549f4a499a84ce90fac1898f94
     changed: livery sheets enlarged and sharpened, small sponsor names on the halo redrawn
 
+  Flags on the start gantries (flags/)
+    svg-country-flags 1.2.10, public domain  https://github.com/hjnilsson/country-flags
+
 The CC-BY-NC-SA models (OUTPISTON) carry NonCommercial and ShareAlike terms.
 Purple Sector is a non-commercial project. Model files are unmodified unless an entry says otherwise.
