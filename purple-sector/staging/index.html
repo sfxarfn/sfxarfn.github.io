@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap">
-  <script type="module" crossorigin src="./assets/index-BYgD66kp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C7WXQ7cq.css">
-  <link rel="modulepreload" crossorigin href="./assets/main-CXhFYb7X.js">
-  <link rel="modulepreload" crossorigin href="./assets/index-BYgD66kp.js">
+  <script type="module" crossorigin src="./assets/index-DYladt0x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ktta7yzl.css">
+  <link rel="modulepreload" crossorigin href="./assets/main-BLQEJCDD.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-DYladt0x.js">
 </head>
 <body>
 <!-- Ships visible; main.js fades it once the menu has painted.  Choosing a circuit reloads
@@ -85,13 +85,12 @@
     <button id="replayExit" tabindex="-1"><span class="keys" aria-hidden="true"><kbd class="key forKeys">Esc</kbd><kbd class="key round forPad">B</kbd></span>Exit</button>
   </p>
 </div>
-<!-- The page beside the picture, before a race and after the flag (hud/tvPage.js). -->
+<!-- The page beside the picture, before a race, on the starting grid (hud/tvGrid.js) and after the flag (hud/tvPage.js). -->
 <div id="tvPage">
   <section class="forOpen"><h2 id="tvName"></h2><p id="tvWhere"></p><svg id="tvMap" aria-hidden="true"></svg><ul id="tvFacts"></ul></section>
   <section class="forFlag"><b id="tvPos"></b><p id="tvWho"></p><em id="tvTime"></em><ol id="tvBoard"></ol></section>
+  <section class="forGrid" id="tvGrid"><i></i><b class="ghost" aria-hidden="true"></b><header><h3></h3><em><img alt=""></em></header><b class="place"></b><p class="first"></p><h2 class="last"></h2><p class="team"></p><p class="known"></p></section>
 </div>
-<!-- Who is in the picture on the starting grid (hud/tvGrid.js). -->
-<div id="tvGrid"><h3></h3><b></b><p></p><div><em><img alt=""></em><span></span></div></div>
 <!-- The sweep before a race and the slow-down after it (loop/moments.js). -->
 <div id="momentCard"><b id="momentTitle"></b><span id="momentLine"></span><p class="prompts" id="momentHint"><span><span class="keys" aria-hidden="true"><svg class="holdRing"><rect/><rect id="skipRing" pathLength="1"/></svg><kbd class="key forKeys">Enter</kbd><kbd class="key round forPad">A</kbd></span><span id="momentWord"></span></span></p>
 <p class="prompts" id="momentLoad"><span id="loadLine"></span><span id="loadPart"></span><i></i></p></div>
