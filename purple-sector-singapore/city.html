@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PURPLE SECTOR: Singapore</title>
+<meta name="theme-color" content="#00A19B">
+<meta name="description" content="Drive a Formula car anywhere in Singapore. Map data from OpenStreetMap contributors, LTA, HDB and Overture.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308191a'/%3E%3Cpath d='M9 24V8h7a5.5 5.5 0 0 1 0 11h-3v5z' fill='%2300a19b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- As print at first, so a network that does not let the fonts through cannot keep the page blank. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap" media="print" onload="this.media='all'">
+<style>
+#needs{position:absolute;z-index:1;left:var(--edge);right:var(--edge);top:0;margin:0;padding:5px 0;font-size:14px;line-height:1.3;font-weight:600;color:#ffb648}
+#photoTip{position:fixed;left:50%;bottom:26px;margin:0;padding:10px 20px;transform:translateX(-50%);background:rgba(6,10,14,.84);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none}
+#photoTip b{margin-left:12px;color:var(--acc-hi)}#photoTip b:first-child{margin-left:0}
+#photoTip.show{visibility:visible;animation:tip 7s forwards}
+@keyframes tip{0%,82%{opacity:1}to{opacity:0}}
+/* A small laptop, or a screen at 150 percent: the ten rows of the pause screen ran into the way out below them. The names are a step stronger
+   than those in city.css, because the build may put that file after this one. */
+@media (min-height:761px) and (max-height:810px){#pause{--row:45px}#pause .navItem{font-size:25px}}
+@media (max-height:680px){#pause{--row:36px}#pause .navItem{font-size:21px}}
+@media (max-height:570px){#pause{--row:29px}#pause .navItem{font-size:18px}}
+@media (max-height:485px){#pause{--row:22px}#pause .navItem{font-size:15px}}
+</style>
+  <script type="module" crossorigin src="./assets/city-CRDJI8cc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/city-C_5Tira8.css">
+</head>
+<body>
+<!-- quality.js writes in the <b> if the browser has no WebGL, and stops there. The link shows by itself after a while. -->
+<div id="bootCover"><span>SINGAPORE</span><b>Preparing the city…</b><i></i><a href="./">Back to the menu</a></div>
+<canvas id="c"></canvas>
+<div id="ui"></div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{aJ as n,C as o}from"./city-CRDJI8cc.js";const s=[];function e(r){return r===null||typeof r!="object"?r:ArrayBuffer.isView(r)?r.slice():Array.isArray(r)?r.map(e):r.isVector3?r.clone():Object.getPrototypeOf(r)===Object.prototype?Object.fromEntries(Object.entries(r).map(([t,i])=>[t,e(i)])):r}function c(r,t){s.push({read:r,write:t,other:e(r())})}c(()=>o,n);
